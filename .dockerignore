@@ -1,0 +1,11 @@
+node_modules
+.git
+.github
+.astro
+dist
+.env*
+*.log
+.DS_Store
+*.zip
+*.md
+!README.md

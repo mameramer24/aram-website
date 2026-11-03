@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { COMPANY } from '@/config/company';
+import { UI_TRANSLATIONS } from '@/config/i18n';
+
+const locale = 'en';
+const t = UI_TRANSLATIONS[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title="Terms of Use"
+  description="Terms and conditions governing the informational corporate website of ARAM Information Technology LLC (aram.lat)."
+  currentPath="en/terms"
+>
+  <section class="py-16 sm:py-20 bg-gradient-to-b from-white to-slate-50 border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+        <span>General Terms</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        Terms of Website Use
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600">
+        Governs your access to and use of this corporate website (https://aram.lat).
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-slate text-slate-700 leading-relaxed space-y-8 text-sm sm:text-base">
+      
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">1. Informational Purpose</h2>
+        <p>
+          This website (<span class="font-mono">https://aram.lat</span>) is published to inform visitors, clients, and partners about <strong>{COMPANY.legalName}</strong>, its operational activities, and the software products it owns and manages. By accessing this website, you agree to these Terms of Use.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">2. Intellectual Property</h2>
+        <p>
+          All trademarks, brand assets, texts, interfaces, and visual marks displayed on this website—including ARAM, ARAM CLINIC, and ARAM RUN—are proprietary assets of ARAM Information Technology LLC. Unauthorized commercial reproduction or redistribution without prior written consent is strictly prohibited.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">3. External Links & Product Platforms</h2>
+        <p>
+          This website provides direct hyperlinks to our proprietary operational platforms (<span class="font-mono">https://aram.clinic</span> and <span class="font-mono">https://aram.run</span>) as well as direct links to the WhatsApp messaging client. Each external service is subject to its own operational documentation and separate client service contracts upon deployment.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">4. Legitimate Inquiries</h2>
+        <p>
+          Communication buttons and the inquiry preparation form are provided exclusively for bona fide business and technical consultations. Any abusive transmission, spam, or malicious probing is prohibited.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">5. Disclaimer of Operational Warranties</h2>
+        <p>
+          The content of this website is provided on an "as is" informational basis. While we strive for accuracy, website descriptions do not constitute technical guarantees or replace customized scope-of-work agreements entered into separately with clients.
+        </p>
+      </div>
+
+      <div class="pt-6 border-t border-slate-200 text-xs text-slate-500">
+        Effective date: November 2024.
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+

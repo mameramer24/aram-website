@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { COMPANY } from '@/config/company';
+import { UI_TRANSLATIONS } from '@/config/i18n';
+
+const locale = 'ar';
+const t = UI_TRANSLATIONS[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title="سياسة الخصوصية"
+  description="سياسة خصوصية الموقع الرسمي لشركة آرام لتقنيات المعلومات (aram.lat) وطبيعة التعامل مع البيانات وسجلات الاستضافة."
+  currentPath="privacy"
+>
+  <section class="py-16 sm:py-20 bg-gradient-to-b from-white to-slate-50 border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+        <span>الشفافية وحماية البيانات</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        سياسة الخصوصية
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600">
+        تخص هذه السياسة موقع آرام التعريفي الرسمي على النطاق https://aram.lat.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-slate text-slate-700 leading-relaxed space-y-8 text-sm sm:text-base">
+      
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">1. نطاق هذه السياسة</h2>
+        <p>
+          تنطبق سياسة الخصوصية هذه حصرياً على تصفح واستخدام هذا الموقع التعريفي والتسويقي (<span class="font-mono force-ltr">https://aram.lat</span>) التابع لشركة <strong>{COMPANY.legalName}</strong>. هذه السياسة لا تغطي ولا تدّعي تنظيم معالجة بيانات المرضى أو السجلات الطبية أو حسابات المستخدمين داخل منتجاتنا المتخصصة (مثل ARAM CLINIC أو ARAM RUN)، حيث تخضع تلك المنتجات لسياساتها واتفاقيات الخدمة المستقلة الخاصة بها عند التعاقد.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">2. معالجة مدخلات نموذج الاستفسار</h2>
+        <p>
+          يعمل نموذج الاستفسار المتاح في الموقع كأداة لتجهيز رسالة واتساب فقط (WhatsApp Message Preparer). الموقع لا يقوم بتخزين بيانات النموذج (مثل الاسم أو وصف الطلب) داخل قواعد بيانات برمجية، ولا يسجلها في المتصفح عبر <span class="font-mono">localStorage</span>، ولا يرسلها إلى خوادم وسيطة أو خدمات طرف ثالث بصورة خفية.
+        </p>
+        <p class="mt-2">
+          الانتقال إلى تطبيق واتساب يتم فقط بناءً على نقرة وتصرف صريح من الزائر، حيث تفتح الرسالة المجهزة داخل تطبيق واتساب الخاص به ليراجعها بنفسه ويقرر إرسالها.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">3. سجلات الاستضافة والبيانات التقنية</h2>
+        <p>
+          كأي موقع ويب على شبكة الإنترنت، قد يقوم مزود خدمة الاستضافة وشبكة توزيع المحتوى (CDN) بتسجيل معلومات تقنية روتينية لأغراض الحماية واستقرار الخوادم، مثل عنوان بروتوكول الإنترنت (IP)، نوع المتصفح ونظام التشغيل، الصفحات المطلوبة، وتاريخ ووقت الطلب. تُستخدم هذه السجلات لضمان أمان النظام ومكافحة الهجمات السيبرانية.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">4. ملفات تعريف الارتباط وأدوات التتبع</h2>
+        <p>
+          هذا الموقع لا يستخدم ملفات تتبع إعلانية، ولا يتضمن أدوات تتبع تسويقي مثل Meta Pixel أو Google Analytics بشكل افتراضي. ملفات الارتباط المستخدمة إن وجدت تقتصر على المتطلبات التقنية الضرورية لعمل الموقع وعرضه بالشكل الصحيح.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">5. عدم جمع بيانات صحية أو طبية حساسة</h2>
+        <p>
+          نؤكد لجميع الزوار والمستخدمين أن هذا الموقع تعريفي وتسويقي عام. نرجو عدم تضمين أي معلومات صحية شخصية، أو تقارير طبية، أو بيانات تخص المرضى في نماذج الاستفسار أو عبر محادثات الاستفسار العامة.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">6. التواصل بخصوص الخصوصية</h2>
+        <p>
+          إذا كان لديكم أي استفسار حول سياسة الخصوصية أو بيانات الموقع، يمكنكم التواصل مع إدارة الشركة عبر قنوات الاتصال الرسمية المبينة في صفحة <a href="/contact/" class="text-brand-600 hover:underline">تواصل معنا</a>.
+        </p>
+      </div>
+
+      <div class="pt-6 border-t border-slate-200 text-xs text-slate-500">
+        آخر تحديث لهذه السياسة: نوفمبر 2024.
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+

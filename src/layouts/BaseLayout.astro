@@ -1,0 +1,166 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { COMPANY } from '@/config/company';
+import { UI_TRANSLATIONS, type Locale } from '@/config/i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+  locale?: Locale;
+  currentPath?: string;
+}
+
+const {
+  locale = 'ar',
+  title,
+  description,
+  currentPath = '',
+} = Astro.props;
+
+const t = UI_TRANSLATIONS[locale];
+const isRtl = locale === 'ar';
+const dir = isRtl ? 'rtl' : 'ltr';
+
+const pageTitle = title ? `${title} | ${COMPANY.brandName[locale]}` : t.meta.siteTitle;
+const pageDescription = description || t.meta.siteDescription;
+
+// Canonical and alternate URLs
+const cleanPath = currentPath.replace(/^\/+|\/+$/g, '');
+const canonicalUrl = cleanPath
+  ? `${COMPANY.domain}/${locale === 'en' ? `en/${cleanPath}/` : `${cleanPath}/`}`
+  : locale === 'en'
+    ? `${COMPANY.domain}/en/`
+    : `${COMPANY.domain}/`;
+
+const arAlternateUrl = cleanPath
+  ? `${COMPANY.domain}/${cleanPath}/`
+  : `${COMPANY.domain}/`;
+
+const enAlternateUrl = cleanPath
+  ? `${COMPANY.domain}/en/${cleanPath}/`
+  : `${COMPANY.domain}/en/`;
+
+// Exact Schema.org Organization JSON-LD using strictly verified D&B fields
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: COMPANY.legalName,
+  alternateName: [COMPANY.brandName.en, COMPANY.brandName.ar],
+  url: COMPANY.domain,
+  logo: `${COMPANY.domain}/images/aram-logo.png`,
+  duns: COMPANY.dunsNumber,
+  founder: {
+    '@type': 'Person',
+    name: COMPANY.founder.name,
+    jobTitle: COMPANY.founder.title.en,
+  },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: COMPANY.address.streetAddress,
+    addressLocality: COMPANY.address.city.en,
+    addressRegion: COMPANY.address.state.en,
+    addressCountry: 'IQ',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: COMPANY.contact.phone,
+    contactType: 'customer service',
+    availableLanguage: ['Arabic', 'English'],
+  },
+  owns: [
+    {
+      '@type': 'Product',
+      name: COMPANY.products.clinic.name,
+      url: COMPANY.products.clinic.url,
+      description: COMPANY.products.clinic.desc.en,
+    },
+    {
+      '@type': 'Product',
+      name: COMPANY.products.run.name,
+      url: COMPANY.products.run.url,
+      description: COMPANY.products.run.desc.en,
+    },
+  ],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: COMPANY.brandName[locale],
+  url: COMPANY.domain,
+  inLanguage: locale === 'ar' ? 'ar-IQ' : 'en-US',
+};
+---
+
+<!doctype html>
+<html lang={locale} dir={dir} class="scroll-smooth antialiased overflow-x-hidden">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Hreflang Alternates -->
+    <link rel="alternate" hreflang="ar" href={arAlternateUrl} />
+    <link rel="alternate" hreflang="en" href={enAlternateUrl} />
+    <link rel="alternate" hreflang="x-default" href={`${COMPANY.domain}/`} />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={`${COMPANY.domain}/images/aram-og.png`} />
+    <meta property="og:site_name" content={COMPANY.brandName[locale]} />
+    <meta property="og:locale" content={locale === 'ar' ? 'ar_IQ' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'ar' ? 'en_US' : 'ar_IQ'} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={`${COMPANY.domain}/images/aram-og.png`} />
+
+    <!-- Google Web Fonts: Preconnect & Load IBM Plex Sans Arabic + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900 font-ar selection:bg-brand-500/20 selection:text-slate-900 overflow-x-hidden">
+    <!-- Skip to main content link for keyboard accessibility -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-brand-500 focus:text-white focus:rounded-md focus:shadow-lg focus:outline-none"
+    >
+      {locale === 'ar' ? 'الانتقال إلى المحتوى الرئيسي' : 'Skip to main content'}
+    </a>
+
+    <!-- Global Header -->
+    <Header locale={locale} currentPath={currentPath} />
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="flex-grow">
+      <slot />
+    </main>
+
+    <!-- Global Footer -->
+    <Footer locale={locale} />
+  </body>
+</html>

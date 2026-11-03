@@ -1,0 +1,331 @@
+---
+import { COMPANY } from '@/config/company';
+import { UI_TRANSLATIONS, type Locale } from '@/config/i18n';
+
+interface Props {
+  locale: Locale;
+  defaultServiceId?: string;
+}
+
+const { locale, defaultServiceId = 'general' } = Astro.props;
+const t = UI_TRANSLATIONS[locale];
+const isRtl = locale === 'ar';
+---
+
+<div class="bg-white rounded-2xl shadow-xl shadow-slate-100 border border-slate-200/80 p-6 sm:p-8 md:p-10">
+  <div class="mb-6">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold mb-3 border border-brand-100">
+      <svg class="w-3.5 h-3.5 text-brand-500" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.05 21.95l4.912-1.353A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.2a8.16 8.16 0 01-4.223-1.176l-.303-.182-2.917.804.804-2.842-.198-.315A8.174 8.174 0 013.8 12c0-4.522 3.678-8.2 8.2-8.2s8.2 3.678 8.2 8.2-3.678 8.2-8.2 8.2z" />
+      </svg>
+      <span>{isRtl ? 'تواصل مباشر وسريع' : 'Direct & Transparent Communication'}</span>
+    </div>
+    <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+      {t.form.title}
+    </h3>
+    <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+      {t.form.subtitle}
+    </p>
+  </div>
+
+  <form id="whatsapp-inquiry-form" class="space-y-5" novalidate>
+    <!-- Full Name Input -->
+    <div>
+      <label for="client-name" class="block text-sm font-semibold text-slate-800 mb-1.5">
+        {t.form.nameLabel} <span class="text-rose-500" aria-hidden="true">*</span>
+      </label>
+      <input
+        type="text"
+        id="client-name"
+        name="name"
+        required
+        autocomplete="name"
+        placeholder={t.form.namePlaceholder}
+        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 text-sm transition"
+      />
+      <p id="name-error" class="hidden mt-1.5 text-xs text-rose-600 font-medium"></p>
+    </div>
+
+    <!-- Organization / Project Name Input (Optional) -->
+    <div>
+      <label for="client-org" class="block text-sm font-semibold text-slate-800 mb-1.5">
+        {t.form.orgLabel}
+      </label>
+      <input
+        type="text"
+        id="client-org"
+        name="organization"
+        autocomplete="organization"
+        placeholder={t.form.orgPlaceholder}
+        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 text-sm transition"
+      />
+    </div>
+
+    <!-- Service Selection -->
+    <div>
+      <label for="client-service" class="block text-sm font-semibold text-slate-800 mb-1.5">
+        {t.form.serviceLabel}
+      </label>
+      <div class="relative">
+        <select
+          id="client-service"
+          name="service"
+          class="w-full appearance-none px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 text-sm transition cursor-pointer"
+        >
+          <option value="general" selected={defaultServiceId === 'general'}>
+            {t.form.generalInquiry}
+          </option>
+          {COMPANY.services.map((s) => (
+            <option value={s.id} selected={defaultServiceId === s.id}>
+              {s.title[locale]} {s.product ? `(${s.product})` : ''}
+            </option>
+          ))}
+        </select>
+        <div class="pointer-events-none absolute inset-y-0 ltr:right-0 rtl:left-0 flex items-center px-4 text-slate-500">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inquiry Details Textarea -->
+    <div>
+      <div class="flex items-center justify-between mb-1.5">
+        <label for="client-details" class="block text-sm font-semibold text-slate-800">
+          {t.form.detailsLabel} <span class="text-rose-500" aria-hidden="true">*</span>
+        </label>
+        <span id="char-counter" class="text-xs text-slate-400 font-mono">
+          0 / 1500 {isRtl ? 'حرف' : 'chars'}
+        </span>
+      </div>
+      <textarea
+        id="client-details"
+        name="details"
+        rows="4"
+        maxlength="1500"
+        required
+        placeholder={t.form.detailsPlaceholder}
+        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 text-sm transition resize-y"
+      ></textarea>
+      <p id="details-error" class="hidden mt-1.5 text-xs text-rose-600 font-medium"></p>
+    </div>
+
+    <!-- Live Preview Box -->
+    <div id="preview-container" class="rounded-xl bg-slate-50 border border-slate-200/80 p-4 transition-all">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          {isRtl ? 'معاينة نص الرسالة المجهز' : 'Prepared Message Preview'}
+        </span>
+        <button
+          type="button"
+          id="copy-message-btn"
+          class="text-xs font-medium text-brand-600 hover:text-brand-700 bg-brand-50 hover:bg-brand-100/80 px-2.5 py-1 rounded-md transition flex items-center gap-1"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>{t.form.copyButton}</span>
+        </button>
+      </div>
+      <p id="message-preview-text" class="text-xs font-mono text-slate-700 whitespace-pre-wrap leading-relaxed max-h-36 overflow-y-auto bg-white p-3 rounded-lg border border-slate-200">
+        {isRtl ? 'املأ الحقول أعلاه لمعاينة نص الرسالة...' : 'Fill in the fields above to preview the prepared message...'}
+      </p>
+    </div>
+
+    <!-- Transparent Notice Above Button -->
+    <div class="rounded-lg bg-emerald-50/70 border border-emerald-200/60 p-3.5 flex items-start gap-2.5 text-xs text-emerald-900 leading-relaxed">
+      <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>{t.form.noticeAboveButton}</span>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+      <button
+        type="submit"
+        id="submit-whatsapp-btn"
+        class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 rounded-xl shadow-md hover:shadow-lg transition-all duration-150 focus-visible:ring-2 focus-visible:ring-emerald-500"
+      >
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+        </svg>
+        <span>{t.form.submitButton}</span>
+      </button>
+
+      <!-- Direct Fallback Link -->
+      <a
+        href={COMPANY.contact.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center px-4 py-3 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition"
+      >
+        {t.form.directFallback}
+      </a>
+    </div>
+
+    <!-- Medical & Informational Disclaimer -->
+    <div class="pt-3 border-t border-slate-100">
+      <p class="text-[11px] text-slate-500 leading-normal">
+        {t.form.medicalDisclaimer}
+      </p>
+    </div>
+  </form>
+</div>
+
+<!-- Toast element for copy confirmation -->
+<div
+  id="copy-toast"
+  role="alert"
+  aria-live="polite"
+  class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shadow-xl border border-slate-700"
+>
+  {t.form.copiedToast}
+</div>
+
+<script define:vars={{ whatsappNumber: COMPANY.contact.whatsappNumber, isRtl }}>
+  const form = document.getElementById('whatsapp-inquiry-form');
+  const nameInput = document.getElementById('client-name');
+  const orgInput = document.getElementById('client-org');
+  const serviceSelect = document.getElementById('client-service');
+  const detailsInput = document.getElementById('client-details');
+  const charCounter = document.getElementById('char-counter');
+  const previewText = document.getElementById('message-preview-text');
+  const copyBtn = document.getElementById('copy-message-btn');
+  const copyToast = document.getElementById('copy-toast');
+  const nameError = document.getElementById('name-error');
+  const detailsError = document.getElementById('details-error');
+
+  function buildMessageText() {
+    const name = nameInput.value.trim();
+    const org = orgInput.value.trim();
+    const serviceName = serviceSelect.options[serviceSelect.selectedIndex]?.text || '';
+    const details = detailsInput.value.trim();
+
+    if (!name && !details) {
+      return isRtl
+        ? 'املأ الحقول أعلاه لمعاينة نص الرسالة...'
+        : 'Fill in the fields above to preview the prepared message...';
+    }
+
+    const header = isRtl
+      ? 'السلام عليكم، استفسار عبر موقع آرام (ARAM.lat):'
+      : 'Hello, inquiry via ARAM official website (ARAM.lat):';
+
+    const lines = [header, ''];
+    if (name) lines.push(isRtl ? `• الاسم: ${name}` : `• Name: ${name}`);
+    if (org) lines.push(isRtl ? `• الجهة / المشروع: ${org}` : `• Organization: ${org}`);
+    if (serviceName) lines.push(isRtl ? `• الموضوع / الخدمة: ${serviceName}` : `• Topic / Service: ${serviceName}`);
+    if (details) {
+      lines.push('');
+      lines.push(isRtl ? '• تفاصيل الاستفسار:' : '• Details:');
+      lines.push(details);
+    }
+
+    return lines.join('\n');
+  }
+
+  function updatePreview() {
+    const text = buildMessageText();
+    if (previewText) {
+      previewText.textContent = text;
+    }
+    if (charCounter && detailsInput) {
+      const len = detailsInput.value.length;
+      charCounter.textContent = `${len} / 1500 ${isRtl ? 'حرف' : 'chars'}`;
+    }
+  }
+
+  nameInput?.addEventListener('input', () => {
+    nameError?.classList.add('hidden');
+    updatePreview();
+  });
+  orgInput?.addEventListener('input', updatePreview);
+  serviceSelect?.addEventListener('change', updatePreview);
+  detailsInput?.addEventListener('input', () => {
+    detailsError?.classList.add('hidden');
+    updatePreview();
+  });
+
+  // Handle Form Submission -> builds wa.me link with encodeURIComponent
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    let valid = true;
+    const name = nameInput.value.trim();
+    const details = detailsInput.value.trim();
+
+    if (!name) {
+      if (nameError) {
+        nameError.textContent = isRtl ? 'يرجى إدخال الاسم الكريم.' : 'Please enter your name.';
+        nameError.classList.remove('hidden');
+      }
+      nameInput.focus();
+      valid = false;
+    }
+
+    if (!details) {
+      if (detailsError) {
+        detailsError.textContent = isRtl ? 'يرجى كتابة تفاصيل الاستفسار المطلوب.' : 'Please enter your inquiry details.';
+        detailsError.classList.remove('hidden');
+      }
+      if (valid) detailsInput.focus();
+      valid = false;
+    }
+
+    if (details.length > 1500) {
+      if (detailsError) {
+        detailsError.textContent = isRtl ? 'يجب ألا يتجاوز وصف الطلب 1500 حرف.' : 'Inquiry details must not exceed 1500 characters.';
+        detailsError.classList.remove('hidden');
+      }
+      if (valid) detailsInput.focus();
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    const message = buildMessageText();
+    const encodedMessage = encodeURIComponent(message);
+    const waUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+    // Explicit user action: open WhatsApp directly
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  });
+
+  // Copy to clipboard helper
+  copyBtn?.addEventListener('click', async () => {
+    const text = buildMessageText();
+    try {
+      await navigator.clipboard.writeText(text);
+      if (copyToast) {
+        copyToast.classList.remove('hidden');
+        setTimeout(() => {
+          copyToast.classList.add('hidden');
+        }, 3000);
+      }
+    } catch (err) {
+      // Fallback if clipboard API is restricted
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      if (copyToast) {
+        copyToast.classList.remove('hidden');
+        setTimeout(() => {
+          copyToast.classList.add('hidden');
+        }, 3000);
+      }
+    }
+  });
+
+  // Initial render of preview
+  updatePreview();
+</script>
+

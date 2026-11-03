@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { COMPANY } from '@/config/company';
+import { UI_TRANSLATIONS } from '@/config/i18n';
+
+const locale = 'en';
+const t = UI_TRANSLATIONS[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title="Privacy Policy"
+  description="Privacy policy of the official corporate website of ARAM Information Technology LLC (aram.lat), outlining data practices and technical logs."
+  currentPath="en/privacy"
+>
+  <section class="py-16 sm:py-20 bg-gradient-to-b from-white to-slate-50 border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+        <span>Transparency & Data Stewardship</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        Privacy Policy
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600">
+        This policy applies strictly to the informational website at https://aram.lat.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-slate text-slate-700 leading-relaxed space-y-8 text-sm sm:text-base">
+      
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">1. Scope of this Policy</h2>
+        <p>
+          This Privacy Policy applies solely to your browsing and use of this informational and corporate website (<span class="font-mono">https://aram.lat</span>) operated by <strong>{COMPANY.legalName}</strong>. This policy does not regulate or purport to regulate the processing of patient medical records or client databases within our dedicated operational products (such as ARAM CLINIC or ARAM RUN), which are governed by independent customer contracts and specific product service agreements.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">2. Processing of Inquiry Inputs</h2>
+        <p>
+          The inquiry form provided on this website operates strictly as a client-side WhatsApp message preparer. The website does not store inquiry entries (such as names or inquiry descriptions) in application databases, does not save them in browser storage (<span class="font-mono">localStorage</span>), and does not transmit them covertly to third-party tracking services.
+        </p>
+        <p class="mt-2">
+          Transitioning to WhatsApp occurs only upon an explicit action by the visitor, opening the generated message in the user's WhatsApp client for personal review and voluntary transmission.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">3. Hosting Logs & Technical Telemetry</h2>
+        <p>
+          Standard web hosting infrastructure and content delivery networks (CDNs) may automatically record standard technical access logs for network security, abuse prevention, and service reliability. These logs may include IP addresses, browser specifications, requested URI paths, and request timestamps.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">4. Cookies and Advertising Trackers</h2>
+        <p>
+          This website does not deploy third-party advertising pixels, commercial tracking scripts (such as Meta Pixel or Google Analytics), or behavioral profiling beacons by default.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">5. Sensitive Health & Patient Data Restriction</h2>
+        <p>
+          This corporate site is general and informational. Visitors and prospective clients are requested not to submit confidential health records, clinical files, or sensitive medical patient data through public inquiry channels.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">6. Privacy Contacts</h2>
+        <p>
+          For questions regarding this policy or our website practices, please contact our administration via the channels listed on our <a href="/en/contact/" class="text-brand-600 hover:underline">Contact page</a>.
+        </p>
+      </div>
+
+      <div class="pt-6 border-t border-slate-200 text-xs text-slate-500">
+        Last updated: November 2024.
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+

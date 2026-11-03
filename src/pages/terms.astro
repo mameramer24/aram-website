@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { COMPANY } from '@/config/company';
+import { UI_TRANSLATIONS } from '@/config/i18n';
+
+const locale = 'ar';
+const t = UI_TRANSLATIONS[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title="شروط الاستخدام"
+  description="شروط وأحكام استخدام الموقع التعريفي الرسمي لشركة آرام لتقنيات المعلومات (aram.lat)."
+  currentPath="terms"
+>
+  <section class="py-16 sm:py-20 bg-gradient-to-b from-white to-slate-50 border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+        <span>الأحكام العامة</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        شروط استخدام الموقع
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600">
+        تحدد هذه الشروط ضوابط تصفح موقع آرام التعريفي الرسمي (https://aram.lat).
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-slate text-slate-700 leading-relaxed space-y-8 text-sm sm:text-base">
+      
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">1. الاستخدام التعريفي للموقع</h2>
+        <p>
+          يُقدَّم هذا الموقع الإلكتروني (<span class="font-mono force-ltr">https://aram.lat</span>) لغرض تعريف الزوار والعملاء بشركة <strong>{COMPANY.legalName}</strong>، وأنشطتها البرمجية، والمنتجات الرقمية التي تملكها وتشغلها. تصفحك للموقع يعني موافقتك على الالتزام بهذه الشروط العامة.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">2. الملكية الفكرية والعلامات التجارية</h2>
+        <p>
+          جميع النصوص، التصاميم، الشعارات، والرموز البصرية المعروضة على هذا الموقع، بما في ذلك علامة آرام (ARAM) وعلامات المنتجات التابعة (ARAM CLINIC وARAM RUN)، هي أصول مملوكة لشركة آرام لتقنيات المعلومات. لا يجوز نسخ أو إعادة توزيع هذه المواد لأغراض تجارية دون إذن خطي مسبق من إدارة الشركة.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">3. الروابط الخارجية ومنصات المنتجات</h2>
+        <p>
+          يحتوي هذا الموقع على روابط تقود إلى منصات المنتجات التابعة لنا (<span class="font-mono force-ltr">https://aram.clinic</span> و<span class="font-mono force-ltr">https://aram.run</span>)، بالإضافة إلى روابط مباشرة لتطبيق واتساب. يخضع استخدام كل منتج خارجي لشروطه التشغيلية الخاصة عند تفعيله، ولا يعتبر هذا الموقع بديلاً عن عقود تقديم الخدمات الموقعة بشكل مستقل مع العملاء.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">4. الاستفسارات والتواصل التجاري</h2>
+        <p>
+          النماذج وأزرار التواصل المتوفرة في الموقع مخصصة للاستفسار المشروع حول الخدمات التقنية وحلول الأنظمة. يُحظر استخدام قنوات التواصل في إرسال رسائل غير مرغوب فيها (سبام) أو محاولات الإضرار بالبنية التحتية.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">5. حدود المسؤولية</h2>
+        <p>
+          نحرص على دقة واكتمال المعلومات المقدمة في هذا الموقع، وتُقدَّم المعلومات على أساس حالتها الراهنة لأغراض التعريف بالخدمات، دون أن يشكل محتوى الموقع ضماناً لنتائج تجارية معينة أو بديلاً عن الاتفاقات والاشتراطات الفنية المحددة في عقود التنفيذ.
+        </p>
+      </div>
+
+      <div class="pt-6 border-t border-slate-200 text-xs text-slate-500">
+        تاريخ الإصدار: نوفمبر 2024.
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+

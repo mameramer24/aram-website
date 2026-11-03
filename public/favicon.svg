@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="128" fill="#ffffff" />
+  <!-- ARAM Stylized Geometric Mark in #1ebdc6 -->
+  <path d="M225 125L85 365H185L270 218L225 125Z" fill="#1ebdc6" />
+  <path d="M290 125L425 365H345L245 188L290 125Z" fill="#1ebdc6" />
+  <circle cx="295" cy="275" r="28" fill="#1ebdc6" />
+  <path d="M285 305L335 375H285L260 325L285 305Z" fill="#1ebdc6" />
+</svg>
+

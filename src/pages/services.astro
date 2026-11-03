@@ -1,0 +1,134 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import WhatsAppInquiryForm from '@/components/WhatsAppInquiryForm.astro';
+import { COMPANY } from '@/config/company';
+import { UI_TRANSLATIONS } from '@/config/i18n';
+
+const locale = 'ar';
+const t = UI_TRANSLATIONS[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title="خدماتنا"
+  description="تعرف على خدمات شركة آرام في الحجز الآلي للعيادات، تكامل وأتمتة واتساب، إدارة الترويج، وهندسة أنظمة الذكاء الاصطناعي المخصصة."
+  currentPath="services"
+>
+  <!-- Page Hero Header -->
+  <section class="py-16 sm:py-20 bg-gradient-to-b from-white to-slate-50 border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold">
+        <span>حلول عملية للمشاريع</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+        خدمات وحلول آرام
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+        نقدم حلولاً برمجية مدروسة لمساعدة العيادات والشركات على تنظيم عملياتها اليومية، وتحسين قنوات التواصل مع المستفيدين.
+      </p>
+    </div>
+  </section>
+
+  <!-- Detailed Services Breakdown -->
+  <section class="py-16 sm:py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      {COMPANY.services.map((service, index) => (
+        <article id={service.id} class="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 shadow-sm hover:shadow-md transition-shadow">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <div class="lg:col-span-8 space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 text-slate-800 font-mono text-xs font-bold">
+                  0{index + 1}
+                </span>
+                {service.product && (
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-100">
+                    منتج متخصص: {service.product}
+                  </span>
+                )}
+              </div>
+
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                {service.title[locale]}
+              </h2>
+
+              <p class="text-base text-slate-700 leading-relaxed">
+                {service.fullDesc[locale]}
+              </p>
+
+              <!-- Target Audience -->
+              <div class="rounded-xl bg-slate-50 p-4 border border-slate-100 text-sm">
+                <span class="font-semibold text-slate-900 block mb-1">الجمهور والقطاعات المستهدفة:</span>
+                <span class="text-slate-600">{service.targetAudience[locale]}</span>
+              </div>
+
+              <!-- Key Capabilities -->
+              <div class="space-y-2 pt-2">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                  أبرز المزايا ونطاق العمل:
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                  {service.keyPoints[locale].map((point) => (
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50/70 border border-slate-100">
+                      <svg class="w-4 h-4 text-brand-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>{point}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <!-- Action & Pathway Box -->
+            <div class="lg:col-span-4 bg-slate-50 rounded-2xl p-6 border border-slate-200/80 space-y-4">
+              <h3 class="text-sm font-bold text-slate-900">
+                الخطوة التالية للخدمة
+              </h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                يمكنكم استكشاف المنصة المباشرة أو إرسال استفسار محدد حول هذه الخدمة إلى فريقنا لمناقشة التفاصيل.
+              </p>
+
+              <div class="space-y-2.5 pt-2">
+                {service.productUrl && (
+                  <a
+                    href={service.productUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition"
+                  >
+                    <span>{service.ctaText[locale]}</span>
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                )}
+
+                <a
+                  href={`/contact/?service=${service.id}`}
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100/80 rounded-xl border border-brand-200 transition"
+                >
+                  <span>استفسار حول هذه الخدمة</span>
+                  <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </article>
+      ))}
+
+    </div>
+  </section>
+
+  <!-- Interactive WhatsApp Inquiry Preparer Section -->
+  <section class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <WhatsAppInquiryForm locale={locale} />
+    </div>
+  </section>
+</BaseLayout>
+
