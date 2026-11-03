@@ -9,8 +9,9 @@ export const UI_TRANSLATIONS = {
   ar: {
     meta: {
       siteTitle: 'آرام — حلول تقنية تنظّم أعمالك وتقرّبك من عملائك',
-      siteDescription: 'الموقع الرسمي لشركة آرام (ARAM). حلول برمجية مبتكرة للحجز الآلي وتنظيم المواعيد، تكامل وأتمتة واتساب، إدارة الترويج، وتصميم أنظمة الذكاء الاصطناعي.',
-      ogTitle: 'شركة آرام لتكنولوجيا المعلومات — ARAM',
+      siteDescription: 'الموقع الرسمي لشركة آرام (ARAM). حلول برمجية مبتكرة للحجز الآلي وتنظيم المواعيد، تكامل وأتمتة واتساب، وتصميم المنظومات المخصصة والذكاء الاصطناعي.',
+      ogTitle: 'آرام | ARAM — حلول تقنية تنظّم أعمالك وتقرّبك من عملائك',
+      ogDescription: 'شركة آرام لتكنولوجيا المعلومات المحدودة — المنصة الرسمية والجهة المطورة لمنظومة ARAM CLINIC لإدارة العيادات والحجوزات ومنصة ARAM RUN لأتمتة محادثات واتساب للأعمال.',
     },
     nav: {
       home: 'الرئيسية',
@@ -107,8 +108,9 @@ export const UI_TRANSLATIONS = {
   en: {
     meta: {
       siteTitle: 'ARAM — Technology that organizes your business and connects you with your customers',
-      siteDescription: 'Official website of ARAM Information Technology LLC. Dedicated solutions for automated medical booking, WhatsApp API integration, AI marketing, and custom AI systems.',
-      ogTitle: 'ARAM Information Technology LLC',
+      siteDescription: 'Official website of ARAM Information Technology LLC. Dedicated solutions for automated medical booking, WhatsApp API integration, and custom AI systems.',
+      ogTitle: 'ARAM | آرام — Technology that organizes your business and connects you with your customers',
+      ogDescription: 'ARAM Information Technology Limited Liability Company — Official platform and owner of ARAM CLINIC for medical scheduling and ARAM RUN for WhatsApp Cloud integration.',
     },
     nav: {
       home: 'Home',

@@ -25,21 +25,21 @@ const dir = isRtl ? 'rtl' : 'ltr';
 
 const pageTitle = title ? `${title} | ${COMPANY.brandName[locale]}` : t.meta.siteTitle;
 const pageDescription = description || t.meta.siteDescription;
+const ogTitle = title ? `${title} | ${t.meta.ogTitle}` : t.meta.ogTitle;
+const ogDescription = description || t.meta.ogDescription;
 
 // Canonical and alternate URLs
-const cleanPath = currentPath.replace(/^\/+|\/+$/g, '');
-const canonicalUrl = cleanPath
-  ? `${COMPANY.domain}/${locale === 'en' ? `en/${cleanPath}/` : `${cleanPath}/`}`
-  : locale === 'en'
-    ? `${COMPANY.domain}/en/`
-    : `${COMPANY.domain}/`;
+const rawPath = currentPath.replace(/^\/+|\/+$/g, '').replace(/^en\/?/, '');
+const canonicalUrl = rawPath
+  ? (locale === 'en' ? `${COMPANY.domain}/en/${rawPath}/` : `${COMPANY.domain}/${rawPath}/`)
+  : (locale === 'en' ? `${COMPANY.domain}/en/` : `${COMPANY.domain}/`);
 
-const arAlternateUrl = cleanPath
-  ? `${COMPANY.domain}/${cleanPath}/`
+const arAlternateUrl = rawPath
+  ? `${COMPANY.domain}/${rawPath}/`
   : `${COMPANY.domain}/`;
 
-const enAlternateUrl = cleanPath
-  ? `${COMPANY.domain}/en/${cleanPath}/`
+const enAlternateUrl = rawPath
+  ? `${COMPANY.domain}/en/${rawPath}/`
   : `${COMPANY.domain}/en/`;
 
 // Exact Schema.org Organization JSON-LD using strictly verified D&B fields
@@ -115,21 +115,44 @@ const websiteSchema = {
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Browser & Platform Theme Color -->
+    <meta name="theme-color" content="#090d16" />
+    <meta name="msapplication-TileColor" content="#090d16" />
+    <meta name="apple-mobile-web-app-title" content="آرام | ARAM" />
+    <meta name="application-name" content="آرام | ARAM" />
+    <meta name="author" content="ARAM INFORMATION TECHNOLOGY LIMITED LIABILITY PRIVATE COMPANY" />
+
+    <!-- Open Graph / Facebook / WhatsApp / Telegram / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={pageDescription} />
-    <meta property="og:image" content={`${COMPANY.domain}/images/aram-og.png`} />
     <meta property="og:site_name" content={COMPANY.brandName[locale]} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
     <meta property="og:locale" content={locale === 'ar' ? 'ar_IQ' : 'en_US'} />
     <meta property="og:locale:alternate" content={locale === 'ar' ? 'en_US' : 'ar_IQ'} />
 
-    <!-- Twitter Card -->
+    <!-- High-Resolution Landscape Social Preview (1200x630) -->
+    <meta property="og:image" content={`${COMPANY.domain}/images/aram-og.png`} />
+    <meta property="og:image:secure_url" content={`${COMPANY.domain}/images/aram-og.png`} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="آرام ARAM — حلول تقنية تنظّم أعمالك وتقرّبك من عملائك" />
+
+    <!-- Square Social Preview (600x600) for WhatsApp and compact chat cards -->
+    <meta property="og:image" content={`${COMPANY.domain}/images/aram-og-square.png`} />
+    <meta property="og:image:secure_url" content={`${COMPANY.domain}/images/aram-og-square.png`} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="600" />
+    <meta property="og:image:height" content="600" />
+    <meta property="og:image:alt" content="شعار شركة آرام — ARAM" />
+
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={`${COMPANY.domain}/images/aram-og.png`} />
+    <meta name="twitter:image:alt" content="آرام ARAM — حلول تقنية تنظّم أعمالك وتقرّبك من عملائك" />
 
     <!-- Google Web Fonts: Preconnect & Load IBM Plex Sans Arabic + Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
