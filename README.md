@@ -193,3 +193,4 @@ npm run preview
 جميع حقوق النشر والعلامات التجارية وتصاميم الهوية محفوظة لشركة:  
 **ARAM INFORMATION TECHNOLOGY LIMITED LIABILITY PRIVATE COMPANY**  
 كربلاء — جمهورية العراق.
+

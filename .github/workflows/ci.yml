@@ -30,3 +30,4 @@ jobs:
         env:
           ASTRO_TELEMETRY_DISABLED: 1
         run: npm run build
+

@@ -80,3 +80,4 @@
    - في `src/config/company.ts` عدّل: `postalCode: null` إلى القيمة المعتمدة.
 4. **تثبيت سجلات DNS في لوحة تحكم النطاق**:
    - تأكد من إضافة سجلات GitHub Pages أو EasyPanel دون لمس أو تعديل سجلات البريد الإلكتروني القائمة (`MX Records`).
+
