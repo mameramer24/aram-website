@@ -82,8 +82,8 @@ export const COMPANY = {
     whatsappNumber: '9647733506506',
     whatsappUrl: 'https://wa.me/9647733506506',
     telUrl: 'tel:+9647733506506',
-    // Public email is null until confirmed. Hidden from public display when null.
-    email: null as string | null,
+    // Public official email verified and confirmed by owner
+    email: 'contact@aram.lat',
     // Internal reference only; never rendered in public HTML
     dnbApplicationEmail: null as string | null,
   },

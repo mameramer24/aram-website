@@ -27,7 +27,12 @@ export default defineConfig({
           en: 'en',
         },
       },
-      filter: (page) => !page.includes('/404'),
+      filter: (page) =>
+        !page.includes('/404') &&
+        !page.includes('portal') &&
+        !page.includes('admin') &&
+        !page.includes('manage') &&
+        !page.includes('secret'),
     }),
   ],
 });

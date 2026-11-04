@@ -68,7 +68,9 @@ const organizationSchema = {
     telephone: COMPANY.contact.phone,
     contactType: 'customer service',
     availableLanguage: ['Arabic', 'English'],
+    ...(COMPANY.contact.email ? { email: COMPANY.contact.email } : {}),
   },
+  ...(COMPANY.contact.email ? { email: COMPANY.contact.email } : {}),
   owns: [
     {
       '@type': 'Product',

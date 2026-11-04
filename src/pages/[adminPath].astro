@@ -1,0 +1,952 @@
+---
+import { COMPANY } from '@/config/company';
+
+export function getStaticPaths() {
+  const secretPath = (
+    import.meta.env.ADMIN_SECRET_PATH ||
+    process.env.ADMIN_SECRET_PATH ||
+    'aram-portal-access'
+  ).replace(/^\/+|\/+$/g, '');
+
+  return [
+    {
+      params: { adminPath: secretPath },
+      props: { adminPath: secretPath },
+    },
+  ];
+}
+
+const { adminPath } = Astro.props;
+const expectedHash = import.meta.env.PUBLIC_ADMIN_PASSWORD_HASH || '21171643face1148fe76697f9ac16acdebdb45715ac6215d4acd51e61e767af1';
+const repoOwner = import.meta.env.PUBLIC_GITHUB_REPO_OWNER || 'mameramer24';
+const repoName = import.meta.env.PUBLIC_GITHUB_REPO_NAME || 'aram-website';
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full bg-slate-950 text-slate-100 antialiased selection:bg-brand-500/20 selection:text-brand-300">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة إدارة وتعديل محتوى موقع آرام — ARAM Portal</title>
+    <!-- Prevent any search engine from indexing or following this secret page -->
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- Google Web Fonts: IBM Plex Sans Arabic + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-full flex flex-col font-['IBM_Plex_Sans_Arabic',sans-serif] bg-slate-950">
+
+    <!-- LOGIN OVERLAY -->
+    <div id="loginSection" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
+      <div class="w-full max-w-md p-8 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="text-center space-y-4">
+          <img src="/images/aram-logo.png" alt="ARAM Logo" class="w-16 h-16 mx-auto object-contain drop-shadow-[0_0_20px_rgba(30,189,198,0.5)]" />
+          <h1 class="text-2xl font-extrabold text-white">لوحة التحكم السريّة</h1>
+          <p class="text-xs text-slate-400">
+            أدخل كلمة المرور الخاصة بالإدارة للوصول إلى أدوات تعديل نصوص ومعلومات موقع شركة آرام.
+          </p>
+        </div>
+
+        <form id="loginForm" class="mt-8 space-y-5">
+          <div>
+            <label for="adminPass" class="block text-xs font-semibold text-slate-300 mb-2">كلمة المرور:</label>
+            <div class="relative">
+              <input
+                type="password"
+                id="adminPass"
+                required
+                autocomplete="current-password"
+                placeholder="••••••••••••"
+                class="w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-sm force-ltr"
+              />
+              <button
+                type="button"
+                id="togglePassBtn"
+                class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-2 py-1 rounded"
+              >
+                إظهار
+              </button>
+            </div>
+          </div>
+
+          <div id="loginError" class="hidden p-3 rounded-xl bg-red-950/60 border border-red-800/60 text-red-300 text-xs text-center font-medium">
+            كلمة المرور غير صحيحة، يرجى التحقق وإعادة المحاولة.
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-4 rounded-xl font-bold text-white bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 shadow-lg shadow-cyan-500/25 transition duration-200"
+          >
+            تسجيل الدخول
+          </button>
+        </form>
+
+        <div class="mt-6 text-center">
+          <a href="/" class="text-xs text-slate-500 hover:text-cyan-400 transition">
+            العودة إلى الصفحة الرئيسية للموقع ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN DASHBOARD (HIDDEN INITIALLY) -->
+    <div id="dashboardSection" class="hidden min-h-screen flex flex-col">
+      <!-- Header -->
+      <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 sm:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <img src="/images/aram-logo.png" alt="ARAM Logo" class="w-10 h-10 object-contain" />
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-lg font-bold text-white">إدارة محتوى آرام</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-cyan-950 text-cyan-400 border border-cyan-800">
+                  {adminPath}
+                </span>
+              </div>
+              <p class="text-xs text-slate-400">تعديل نصوص الشركة، المنتجات، والخدمات مع خيارات النشر الفوري</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <a
+              href="/"
+              target="_blank"
+              class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 transition"
+            >
+              <span>معاينة الموقع الحي</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+            <button
+              id="logoutBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold text-red-400 hover:bg-red-950/50 border border-red-900/60 transition"
+            >
+              تسجيل الخروج
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Navigation Tabs -->
+      <div class="bg-slate-900/50 border-b border-slate-800/80 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex overflow-x-auto no-scrollbar gap-2 py-3 text-xs sm:text-sm font-semibold">
+          <button data-tab="tab-general" class="tab-btn px-4 py-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 transition shrink-0">
+            🏛️ بيانات الشركة والكيان
+          </button>
+          <button data-tab="tab-contact" class="tab-btn px-4 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition shrink-0">
+            📞 التواصل والبريد
+          </button>
+          <button data-tab="tab-slogans" class="tab-btn px-4 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition shrink-0">
+            ✨ السلوغان والنصوص
+          </button>
+          <button data-tab="tab-products" class="tab-btn px-4 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition shrink-0">
+            📦 المنتجات (Clinic & Run)
+          </button>
+          <button data-tab="tab-services" class="tab-btn px-4 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition shrink-0">
+            💼 الخدمات الأربع
+          </button>
+          <button data-tab="tab-github" class="tab-btn px-4 py-2 rounded-xl text-emerald-400 hover:bg-emerald-950/40 border border-emerald-900/50 transition shrink-0">
+            🚀 النشر المباشر إلى GitHub
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Form Container -->
+      <main class="max-w-7xl mx-auto px-4 sm:px-8 py-8 flex-grow w-full pb-36">
+        <form id="contentForm" class="space-y-8">
+          
+          <!-- TAB 1: General & Legal Identity -->
+          <section id="tab-general" class="tab-content space-y-6">
+            <div class="border-b border-slate-800 pb-4">
+              <h2 class="text-xl font-bold text-white">البيانات القانونية وهوية الشركة</h2>
+              <p class="text-xs text-slate-400 mt-1">المعلومات المطابقة لسجلات D&B والبيانات المسجلة رسمياً.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">اسم العلامة التجارية (بالعربية):</label>
+                <input type="text" id="brandNameAr" value={COMPANY.brandName.ar} class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-cyan-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">اسم العلامة التجارية (بالإنكليزية):</label>
+                <input type="text" id="brandNameEn" value={COMPANY.brandName.en} class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-cyan-500 force-ltr" />
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-semibold text-slate-300 mb-2">الاسم القانوني الكامل المسجل (D&B Legal Name):</label>
+                <input type="text" id="legalName" value={COMPANY.legalName} class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-mono focus:ring-2 focus:ring-cyan-500 force-ltr" />
+                <p class="text-[11px] text-slate-500 mt-1">يُفضل عدم تغييره إلا إذا حدث تعديل رسمي على سجلات Dun & Bradstreet.</p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">رقم D-U-N-S Number:</label>
+                <input type="text" id="dunsNumber" value={COMPANY.dunsNumber} class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-mono focus:ring-2 focus:ring-cyan-500 force-ltr" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">اسم المؤسس والمالك (حسب الجواز):</label>
+                <input type="text" id="founderName" value={COMPANY.founder.name} class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold focus:ring-2 focus:ring-cyan-500 force-ltr" />
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-semibold text-slate-300 mb-2">العنوان المسجل (Street Address):</label>
+                <input type="text" id="fullAddressDisplay" value={COMPANY.address.fullAddressDisplay} class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-mono focus:ring-2 focus:ring-cyan-500 force-ltr" />
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: Contact Channels & Email -->
+          <section id="tab-contact" class="tab-content hidden space-y-6">
+            <div class="border-b border-slate-800 pb-4">
+              <h2 class="text-xl font-bold text-white">قنوات التواصل والبريد الرسمي</h2>
+              <p class="text-xs text-slate-400 mt-1">تحديد بريد الشركة وأرقام التواصل التي تظهر للزوار في الفوتر والصفحات.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">البريد الإلكتروني الرسمي للشركة (Email):</label>
+                <input type="email" id="contactEmail" value={COMPANY.contact.email || ''} placeholder="contact@aram.lat" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-mono focus:ring-2 focus:ring-cyan-500 force-ltr" />
+                <p class="text-[11px] text-cyan-400 mt-1">يظهر فوراً في الفوتر، صفحة الاتصال، صفحة عن آرام، ومحركات البحث.</p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">رقم الهاتف الرسمي:</label>
+                <input type="text" id="contactPhone" value={COMPANY.contact.phone} class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-mono focus:ring-2 focus:ring-cyan-500 force-ltr" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">رابط واتساب (WhatsApp URL):</label>
+                <input type="text" id="whatsappUrl" value={COMPANY.contact.whatsappUrl} class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-mono focus:ring-2 focus:ring-cyan-500 force-ltr" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">رابط الاتصال الهاتفي (Tel URL):</label>
+                <input type="text" id="telUrl" value={COMPANY.contact.telUrl} class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-mono focus:ring-2 focus:ring-cyan-500 force-ltr" />
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: Slogans & Main Copies -->
+          <section id="tab-slogans" class="tab-content hidden space-y-6">
+            <div class="border-b border-slate-800 pb-4">
+              <h2 class="text-xl font-bold text-white">السلوغان والرسائل التسويقية الرئيسية</h2>
+              <p class="text-xs text-slate-400 mt-1">تعديل العناوين الجذابة في الصفحة الرئيسية، بطاقات المشاركة، والترويج.</p>
+            </div>
+
+            <div class="space-y-6">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">السلوغان الرئيسي (بالعربية):</label>
+                <input type="text" id="sloganAr" value="حلول تقنية تنظّم أعمالك وتقرّبك من عملائك." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-bold focus:ring-2 focus:ring-cyan-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">السلوغان الرئيسي (بالإنكليزية):</label>
+                <input type="text" id="sloganEn" value="Technology that organizes your business and connects you with your customers." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold focus:ring-2 focus:ring-cyan-500 force-ltr" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">الرسالة الترحيبية للواجهة (بالعربية):</label>
+                <textarea id="welcomeTextAr" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-cyan-500">نقدم حلولاً تقنية إبداعية لتنظيم أعمالكم، والتواصل مع عملائكم، وتطوير أنظمة تناسب احتياجات مشاريعكم ومجمعاتكم اليومية.</textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">الرسالة الترحيبية للواجهة (بالإنكليزية):</label>
+                <textarea id="welcomeTextEn" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-cyan-500 force-ltr">We deliver creative technical solutions to organize your operations, connect with your clients, and engineer software tailored to your project requirements.</textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 4: Products (Clinic & Run) -->
+          <section id="tab-products" class="tab-content hidden space-y-6">
+            <div class="border-b border-slate-800 pb-4">
+              <h2 class="text-xl font-bold text-white">المنتجات التقنية التابعة للشركة</h2>
+              <p class="text-xs text-slate-400 mt-1">تعديل بيانات وروابط ARAM CLINIC و ARAM RUN.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <!-- Clinic Card -->
+              <div class="p-6 rounded-2xl bg-slate-900/80 border border-teal-900/50 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-base font-bold text-teal-400">منظومة ARAM CLINIC</h3>
+                  <span class="text-xs text-slate-400 font-mono">aram.clinic</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">رابط المنتج:</label>
+                  <input type="text" id="clinicUrl" value={COMPANY.products.clinic.url} class="w-full px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-white force-ltr" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">الشعار المختصر (العربية):</label>
+                  <input type="text" id="clinicTaglineAr" value={COMPANY.products.clinic.tagline.ar} class="w-full px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">الوصف التعريفي (العربية):</label>
+                  <textarea id="clinicDescAr" rows="3" class="w-full px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200">{COMPANY.products.clinic.desc.ar}</textarea>
+                </div>
+              </div>
+
+              <!-- Run Card -->
+              <div class="p-6 rounded-2xl bg-slate-900/80 border border-cyan-900/50 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-base font-bold text-cyan-400">خدمة ARAM RUN</h3>
+                  <span class="text-xs text-slate-400 font-mono">aram.run</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">رابط الخدمة:</label>
+                  <input type="text" id="runUrl" value={COMPANY.products.run.url} class="w-full px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-white force-ltr" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">الشعار المختصر (العربية):</label>
+                  <input type="text" id="runTaglineAr" value={COMPANY.products.run.tagline.ar} class="w-full px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">الوصف التعريفي (العربية):</label>
+                  <textarea id="runDescAr" rows="3" class="w-full px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200">{COMPANY.products.run.desc.ar}</textarea>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 5: Four Core Services -->
+          <section id="tab-services" class="tab-content hidden space-y-6">
+            <div class="border-b border-slate-800 pb-4">
+              <h2 class="text-xl font-bold text-white">الخدمات الأربع الرئيسية</h2>
+              <p class="text-xs text-slate-400 mt-1">تعديل عناوين وميزات الخدمات المعروضة للعملاء.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {COMPANY.services.map((svc, idx) => (
+                <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-cyan-950 text-cyan-400 border border-cyan-800">
+                      الخدمة 0{idx + 1}
+                    </span>
+                    <span class="text-xs text-slate-500 font-mono">{svc.id}</span>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">عنوان الخدمة:</label>
+                    <input type="text" id={`svcTitle_${idx}`} value={svc.title.ar} class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">الوصف المختصر:</label>
+                    <textarea id={`svcShortDesc_${idx}`} rows="2" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300">{svc.shortDesc.ar}</textarea>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">الوصف التفصيلي الكامل:</label>
+                    <textarea id={`svcFullDesc_${idx}`} rows="3" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300">{svc.fullDesc.ar}</textarea>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <!-- TAB 6: GitHub Sync & Instant Deployment -->
+          <section id="tab-github" class="tab-content hidden space-y-6">
+            <div class="border-b border-slate-800 pb-4">
+              <h2 class="text-xl font-bold text-emerald-400">النشر والمزامنة المباشرة مع GitHub</h2>
+              <p class="text-xs text-slate-400 mt-1">
+                احفظ التعديلات وادفعها مباشرة إلى مستودع GitHub بنقرة زر واحدة دون الحاجة لاستخدام التيرمينال!
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">مالك المستودع (GitHub Owner):</label>
+                  <input type="text" id="ghOwner" value={repoOwner} class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm font-mono text-white force-ltr" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">اسم المستودع (Repository Name):</label>
+                  <input type="text" id="ghRepo" value={repoName} class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm font-mono text-white force-ltr" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">
+                  رمز الوصول الشخصي (GitHub Personal Access Token):
+                </label>
+                <input
+                  type="password"
+                  id="ghToken"
+                  placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm font-mono text-white placeholder-slate-600 focus:ring-2 focus:ring-emerald-500 force-ltr"
+                />
+                <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">
+                  💡 <strong>كيف تحصل عليه في دقيقة؟</strong> ادخل على حسابك في GitHub ثم: <br />
+                  <span class="force-ltr text-emerald-400 font-mono">Settings &gt; Developer settings &gt; Personal access tokens &gt; Tokens (classic)</span><br />
+                  واختر توليد رمز جديد وضع علامة صح على صلاحية <strong class="text-white">repo</strong>، ثم الصقه هنا. يُحفظ الرمز في متصفحك الشخصي فقط.
+                </p>
+              </div>
+
+              <div id="ghStatus" class="hidden p-4 rounded-xl text-xs font-mono"></div>
+            </div>
+          </section>
+
+        </form>
+      </main>
+
+      <!-- Fixed Floating Action Bar -->
+      <div class="fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 p-4 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-xs text-slate-400 text-center sm:text-start">
+            <span class="text-emerald-400 font-semibold">● جاهز للحفظ:</span> التعديلات تُطبّق وتُنشأ كشفرة TypeScript محدثة لملف <code class="text-slate-200">company.ts</code>.
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+            <button
+              type="button"
+              id="downloadConfigBtn"
+              class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2"
+            >
+              <span>📥 تحميل ملف company.ts</span>
+            </button>
+
+            <button
+              type="button"
+              id="copyConfigBtn"
+              class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2"
+            >
+              <span>📋 نسخ الكود المحدث</span>
+            </button>
+
+            <button
+              type="button"
+              id="publishGithubBtn"
+              class="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-lg shadow-emerald-500/20 transition flex items-center gap-2"
+            >
+              <span>🚀 حفظ ونشر إلى GitHub فوراً</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden px-6 py-3.5 rounded-2xl text-xs font-bold shadow-2xl border transition-all duration-300"></div>
+
+    <!-- Client-side Logic -->
+    <script define:vars={{ expectedHash }}>
+      // SHA-256 helper
+      async function sha256(str) {
+        const buf = new TextEncoder().encode(str);
+        const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+        const hashArray = Array.from(new Uint8Array(hashBuf));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      // Check session
+      const loginSection = document.getElementById('loginSection');
+      const dashboardSection = document.getElementById('dashboardSection');
+      const loginForm = document.getElementById('loginForm');
+      const adminPass = document.getElementById('adminPass');
+      const loginError = document.getElementById('loginError');
+      const togglePassBtn = document.getElementById('togglePassBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const toast = document.getElementById('toast');
+
+      function showToast(msg, isSuccess = true) {
+        toast.textContent = msg;
+        toast.className = `fixed top-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3.5 rounded-2xl text-xs font-bold shadow-2xl border transition-all duration-300 ${
+          isSuccess 
+            ? 'bg-emerald-950 text-emerald-200 border-emerald-700/80' 
+            : 'bg-red-950 text-red-200 border-red-700/80'
+        }`;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 4000);
+      }
+
+      // Restore session if authenticated
+      if (sessionStorage.getItem('aram_admin_session') === 'authenticated') {
+        loginSection.classList.add('hidden');
+        dashboardSection.classList.remove('hidden');
+      }
+
+      // Password Toggle
+      togglePassBtn?.addEventListener('click', () => {
+        if (adminPass.type === 'password') {
+          adminPass.type = 'text';
+          togglePassBtn.textContent = 'إخفاء';
+        } else {
+          adminPass.type = 'password';
+          togglePassBtn.textContent = 'إظهار';
+        }
+      });
+
+      // Login Submit
+      loginForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginError.classList.add('hidden');
+        const entered = adminPass.value;
+        const hashed = await sha256(entered);
+
+        if (hashed === expectedHash) {
+          sessionStorage.setItem('aram_admin_session', 'authenticated');
+          loginSection.classList.add('hidden');
+          dashboardSection.classList.remove('hidden');
+          showToast('تم تسجيل الدخول بنجاح! أهلاً بك في لوحة تحكم آرام.');
+        } else {
+          loginError.classList.remove('hidden');
+        }
+      });
+
+      // Logout
+      logoutBtn?.addEventListener('click', () => {
+        sessionStorage.removeItem('aram_admin_session');
+        loginSection.classList.remove('hidden');
+        dashboardSection.classList.add('hidden');
+        adminPass.value = '';
+      });
+
+      // Tab Switching
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-tab');
+          tabBtns.forEach(b => {
+            b.classList.remove('bg-cyan-500/10', 'text-cyan-400', 'border-cyan-500/30');
+            b.classList.add('text-slate-400');
+          });
+          btn.classList.add('bg-cyan-500/10', 'text-cyan-400', 'border-cyan-500/30');
+          btn.classList.remove('text-slate-400');
+
+          tabContents.forEach(c => c.classList.add('hidden'));
+          document.getElementById(targetId)?.classList.remove('hidden');
+        });
+      });
+
+      // Load saved GitHub token
+      const ghTokenInput = document.getElementById('ghToken');
+      const savedToken = localStorage.getItem('aram_gh_token');
+      if (savedToken && ghTokenInput) {
+        ghTokenInput.value = savedToken;
+      }
+
+      // Generator for updated company.ts code
+      function generateCompanyTsCode() {
+        const brandNameAr = document.getElementById('brandNameAr').value;
+        const brandNameEn = document.getElementById('brandNameEn').value;
+        const legalName = document.getElementById('legalName').value;
+        const dunsNumber = document.getElementById('dunsNumber').value;
+        const founderName = document.getElementById('founderName').value;
+        const fullAddressDisplay = document.getElementById('fullAddressDisplay').value;
+        const contactEmail = document.getElementById('contactEmail').value.trim();
+        const contactPhone = document.getElementById('contactPhone').value;
+        const whatsappUrl = document.getElementById('whatsappUrl').value;
+        const telUrl = document.getElementById('telUrl').value;
+        const clinicUrl = document.getElementById('clinicUrl').value;
+        const clinicTaglineAr = document.getElementById('clinicTaglineAr').value;
+        const clinicDescAr = document.getElementById('clinicDescAr').value;
+        const runUrl = document.getElementById('runUrl').value;
+        const runTaglineAr = document.getElementById('runTaglineAr').value;
+        const runDescAr = document.getElementById('runDescAr').value;
+
+        return `/**
+ * Centralized Company Configuration for ARAM Website
+ * Updated via ARAM Admin Portal
+ */
+
+export interface CompanyConfig {
+  brandName: {
+    ar: string;
+    en: string;
+  };
+  legalName: string;
+  companyType: {
+    ar: string;
+    en: string;
+  };
+  domain: string;
+  dunsNumber: string;
+  displayDuns: boolean;
+  founder: {
+    name: string;
+    title: {
+      ar: string;
+      en: string;
+    };
+  };
+  address: {
+    country: { ar: string; en: string };
+    city: { ar: string; en: string };
+    state: { ar: string; en: string };
+    streetAddress: string;
+    fullAddressDisplay: string;
+    publishStreetAddress: boolean;
+    postalCode: string | null;
+  };
+  contact: {
+    phone: string;
+    whatsappNumber: string;
+    whatsappUrl: string;
+    telUrl: string;
+    email: string | null;
+    dnbApplicationEmail: string | null;
+  };
+  products: {
+    clinic: {
+      name: string;
+      url: string;
+      tagline: { ar: string; en: string };
+      desc: { ar: string; en: string };
+    };
+    run: {
+      name: string;
+      url: string;
+      tagline: { ar: string; en: string };
+      desc: { ar: string; en: string };
+    };
+  };
+  services: Array<{
+    id: number;
+    tag: string;
+    title: { ar: string; en: string };
+    subtitle: { ar: string; en: string };
+    description: { ar: string; en: string };
+    points: { ar: string[]; en: string[] };
+    relatedProduct?: { name: string; url: string };
+  }>;
+}
+
+export const COMPANY: CompanyConfig = {
+  brandName: {
+    ar: ${JSON.stringify(brandNameAr)},
+    en: ${JSON.stringify(brandNameEn)},
+  },
+  legalName: ${JSON.stringify(legalName)},
+  companyType: {
+    ar: 'شركة عراقية محدودة المسؤولية تعمل في تقنيات المعلومات',
+    en: 'Iraqi Private Limited Liability Information Technology Company',
+  },
+  domain: 'https://aram.lat',
+  dunsNumber: ${JSON.stringify(dunsNumber)},
+  displayDuns: true,
+  founder: {
+    name: ${JSON.stringify(founderName)},
+    title: {
+      ar: 'المؤسس والمالك',
+      en: 'Founder and Owner',
+    },
+  },
+  address: {
+    country: { ar: 'العراق', en: 'Iraq' },
+    city: { ar: 'كربلاء', en: 'Karbala' },
+    state: { ar: 'كربلاء', en: 'Karbala' },
+    streetAddress: 'altaaleeb st.132',
+    fullAddressDisplay: ${JSON.stringify(fullAddressDisplay)},
+    publishStreetAddress: true,
+    postalCode: null,
+  },
+  contact: {
+    phone: ${JSON.stringify(contactPhone)},
+    whatsappNumber: '9647733506506',
+    whatsappUrl: ${JSON.stringify(whatsappUrl)},
+    telUrl: ${JSON.stringify(telUrl)},
+    email: ${contactEmail ? JSON.stringify(contactEmail) : 'null'},
+    dnbApplicationEmail: null,
+  },
+  products: {
+    clinic: {
+      name: 'ARAM CLINIC',
+      url: ${JSON.stringify(clinicUrl)},
+      tagline: {
+        ar: ${JSON.stringify(clinicTaglineAr)},
+        en: 'Digital booking and appointment management solutions for clinics and medical centers',
+      },
+      desc: {
+        ar: ${JSON.stringify(clinicDescAr)},
+        en: 'A proprietary digital product owned and operated by ARAM, designed to help clinics and medical practices streamline appointments and daily workflow.',
+      },
+    },
+    run: {
+      name: 'ARAM RUN',
+      url: ${JSON.stringify(runUrl)},
+      tagline: {
+        ar: ${JSON.stringify(runTaglineAr)},
+        en: 'WhatsApp integration and business communication workflows',
+      },
+      desc: {
+        ar: ${JSON.stringify(runDescAr)},
+        en: 'An advanced digital service owned and operated by ARAM, facilitating automated messaging and updates over WhatsApp for opted-in customers.',
+      },
+    },
+  },
+  services: [
+    {
+      id: 'booking-systems',
+      title: {
+        ar: ${JSON.stringify(document.getElementById('svcTitle_0')?.value || 'أنظمة الحجز الآلي وتنظيم المواعيد')},
+        en: 'Automated Booking & Appointment Management',
+      },
+      shortDesc: {
+        ar: ${JSON.stringify(document.getElementById('svcShortDesc_0')?.value || '')},
+        en: 'Digital booking and appointment management solutions that help clinics and medical centers organize their schedules and simplify the booking experience.',
+      },
+      fullDesc: {
+        ar: ${JSON.stringify(document.getElementById('svcFullDesc_0')?.value || '')},
+        en: 'Through our dedicated product ARAM CLINIC, we deliver intuitive appointment scheduling platforms that organize daily clinic calendars and simplify patient booking workflows.',
+      },
+      product: 'ARAM CLINIC',
+      productUrl: 'https://aram.clinic',
+      ctaText: {
+        ar: 'استكشف آرام كلينك',
+        en: 'Explore ARAM CLINIC',
+      },
+      inquiryText: {
+        ar: 'استفسار حول خدمة آرام كلينك للحجز وتنظيم المواعيد',
+        en: 'Inquiry regarding ARAM CLINIC booking system',
+      },
+      targetAudience: {
+        ar: 'العيادات الخاصة، المراكز الطبية التخصصية، ومجمعات الرعاية الصحية.',
+        en: 'Private clinics, specialized medical centers, and outpatient healthcare practices.',
+      },
+      keyPoints: {
+        ar: [
+          'تنظيم جدول العيادة والمواعيد المتاحة',
+          'تقليل فترات الانتظار وتضارب الحجوزات',
+          'واجهة سهلة لاستقبال المرضى والكادر الإداري',
+          'تحديثات مستمرة متوافقة مع سير العمل اليومي'
+        ],
+        en: [
+          'Organized clinic schedules and available time slots',
+          'Reduced waiting times and scheduling conflicts',
+          'Intuitive interface for staff and front desk operations',
+          'Continuous updates tailored to everyday clinic workflows'
+        ],
+      },
+    },
+    {
+      id: 'whatsapp-integration',
+      title: {
+        ar: ${JSON.stringify(document.getElementById('svcTitle_1')?.value || 'أنظمة WhatsApp API والتواصل مع العملاء')},
+        en: 'WhatsApp API Integration & Workflows',
+      },
+      shortDesc: {
+        ar: ${JSON.stringify(document.getElementById('svcShortDesc_1')?.value || '')},
+        en: 'WhatsApp integration and messaging workflows for sharing service updates and offers with customers and patients who have opted in to receive them.',
+      },
+      fullDesc: {
+        ar: ${JSON.stringify(document.getElementById('svcFullDesc_1')?.value || '')},
+        en: 'Through ARAM RUN, we provide robust workflow integrations that connect your business software with WhatsApp to dispatch reminders, service updates, and transactional notices responsibly.',
+      },
+      product: 'ARAM RUN',
+      productUrl: 'https://aram.run',
+      ctaText: {
+        ar: 'استكشف حلول واتساب',
+        en: 'Explore WhatsApp Solutions',
+      },
+      inquiryText: {
+        ar: 'استفسار حول حلول آرام رن للتواصل وأتمتة واتساب',
+        en: 'Inquiry regarding ARAM RUN WhatsApp automation',
+      },
+      targetAudience: {
+        ar: 'الشركات التجارية، المنشآت الخدمية، والعيادات التي تحتاج إلى تواصل آلي مباشر مع عملائها.',
+        en: 'Commercial businesses, service providers, and medical offices requiring automated client communications.',
+      },
+      keyPoints: {
+        ar: [
+          'إرسال إشعارات وتأكيدات فورية للعملاء',
+          'قوالب تواصل موثوقة للمشتركين الموافقين مسبقاً',
+          'أتمتة الرسائل التذكيرية للمواعيد والخدمات',
+          'تقارير واضحة لحالة الإرسال والاستجابة'
+        ],
+        en: [
+          'Instant transactional and confirmation alerts',
+          'Reliable message templates for opted-in recipients',
+          'Automated appointment and renewal reminders',
+          'Transparent message delivery status insights'
+        ],
+      },
+    },
+    {
+      id: 'ai-marketing',
+      title: {
+        ar: ${JSON.stringify(document.getElementById('svcTitle_2')?.value || 'إدارة الترويج بمساعدة الذكاء الاصطناعي')},
+        en: 'AI-assisted Marketing Management',
+      },
+      shortDesc: {
+        ar: ${JSON.stringify(document.getElementById('svcShortDesc_2')?.value || '')},
+        en: 'We support promotional planning, content development, and performance analysis with AI-assisted tools and human oversight.',
+      },
+      fullDesc: {
+        ar: ${JSON.stringify(document.getElementById('svcFullDesc_2')?.value || '')},
+        en: 'We combine AI-driven analytical and content formulation tools with seasoned human oversight to assist brands in crafting data-informed promotional roadmaps and campaign reviews.',
+      },
+      ctaText: {
+        ar: 'ناقش حملتك معنا',
+        en: 'Discuss Your Campaign',
+      },
+      inquiryText: {
+        ar: 'استفسار حول خدمة إدارة الترويج بمساعدة الذكاء الاصطناعي',
+        en: 'Inquiry regarding AI-assisted marketing management',
+      },
+      targetAudience: {
+        ar: 'أصحاب المشاريع والشركات الناشئة والمراكز الخدمية الساعية لتحسين وصولها التسويقي.',
+        en: 'Business owners, emerging brands, and service institutions seeking structured marketing planning.',
+      },
+      keyPoints: {
+        ar: [
+          'تخطيط استراتيجي لجدول النشر والمحتوى',
+          'تحليل ردود الفعل ونتائج الحملات الإعلانية',
+          'تدقيق ومراجعة بشرية تضمن انسجام الهوية',
+          'توصيات عملية مبنية على قياس الأداء'
+        ],
+        en: [
+          'Strategic content calendar development',
+          'Response analysis and campaign performance review',
+          'Human-in-the-loop quality check preserving brand voice',
+          'Practical recommendations grounded in measured feedback'
+        ],
+      },
+    },
+    {
+      id: 'custom-ai-systems',
+      title: {
+        ar: ${JSON.stringify(document.getElementById('svcTitle_3')?.value || 'تصميم وتنفيذ أنظمة ذكاء اصطناعي مخصصة')},
+        en: 'Custom AI Systems Design & Implementation',
+      },
+      shortDesc: {
+        ar: ${JSON.stringify(document.getElementById('svcShortDesc_3')?.value || '')},
+        en: 'We design and implement AI systems around each business’s needs, including digital assistants, workflow automation, and integrations, following a requirements review.',
+      },
+      fullDesc: {
+        ar: ${JSON.stringify(document.getElementById('svcFullDesc_3')?.value || '')},
+        en: 'We collaborate closely to assess your operational challenges, engineering tailored solutions such as specialized digital assistants, automated data routing, and custom software integrations based on a defined scope of work.',
+      },
+      ctaText: {
+        ar: 'ناقش مشروعك معنا',
+        en: 'Discuss Your Project',
+      },
+      inquiryText: {
+        ar: 'استفسار حول تصميم وتنفيذ نظام ذكاء اصطناعي مخصص للمشروع',
+        en: 'Inquiry regarding custom AI systems design and integration',
+      },
+      targetAudience: {
+        ar: 'المؤسسات والشركات الراغبة في أتمتة العمليات الداخلية وربط أنظمتها بنماذج ذكاء اصطناعي موجهة.',
+        en: 'Enterprises and organizations aiming to automate internal processes and bridge operations with domain-specific AI models.',
+      },
+      keyPoints: {
+        ar: [
+          'دراسة تفصيلية للمتطلبات وتحديد نطاق المشروع',
+          'تطوير مساعدات محادثة داخلية أو موجهة للمستخدمين',
+          'ربط آمن بين قواعد البيانات ونماذج المعالجة الذكية',
+          'توثيق فني ودعم متواصل لضمان استقرار النظام'
+        ],
+        en: [
+          'Thorough requirements study and scope definition',
+          'Development of specialized operational or client-facing assistants',
+          'Secure bridging between internal databases and smart inference engines',
+          'Comprehensive technical documentation and operational continuity support'
+        ],
+      },
+    },
+  ],
+};
+`;
+      }
+
+      // Download company.ts
+      document.getElementById('downloadConfigBtn')?.addEventListener('click', () => {
+        const code = generateCompanyTsCode();
+        const blob = new Blob([code], { type: 'text/typescript;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'company.ts';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل ملف company.ts المحدث بنجاح!');
+      });
+
+      // Copy company.ts
+      document.getElementById('copyConfigBtn')?.addEventListener('click', async () => {
+        const code = generateCompanyTsCode();
+        await navigator.clipboard.writeText(code);
+        showToast('تم نسخ كود company.ts المحدث إلى الحافظة!');
+      });
+
+      // Direct GitHub Publish via API
+      document.getElementById('publishGithubBtn')?.addEventListener('click', async () => {
+        const owner = document.getElementById('ghOwner').value.trim();
+        const repo = document.getElementById('ghRepo').value.trim();
+        const token = document.getElementById('ghToken').value.trim();
+        const statusEl = document.getElementById('ghStatus');
+
+        if (!token) {
+          showToast('يرجى إدخال GitHub Personal Access Token في تبويب النشر للمتابعة!', false);
+          document.querySelector('[data-tab="tab-github"]')?.click();
+          ghTokenInput.focus();
+          return;
+        }
+
+        // Save token to localStorage for convenience
+        localStorage.setItem('aram_gh_token', token);
+
+        showToast('جاري الاتصال بـ GitHub وتحديث الكود...', true);
+        statusEl.className = 'p-4 rounded-xl text-xs font-mono bg-cyan-950/80 text-cyan-200 border border-cyan-800 block';
+        statusEl.textContent = 'جاري جلب بيانات ملف src/config/company.ts من المستودع...';
+
+        try {
+          // 1. Get current file SHA from GitHub API
+          const getRes = await fetch(\`https://api.github.com/repos/\${owner}/\${repo}/contents/src/config/company.ts\`, {
+            headers: {
+              'Authorization': \`Bearer \${token}\`,
+              'Accept': 'application/vnd.github.v3+json',
+            },
+          });
+
+          if (!getRes.ok) {
+            throw new Error(\`فشل جلب الملف من المستودع (كود الخطأ: \${getRes.status}). تأكد من صحة اسم المستودع والـ Token.\`);
+          }
+
+          const fileData = await getRes.json();
+          const currentSha = fileData.sha;
+
+          // 2. Encode updated content to Base64 (UTF-8 safe)
+          const newCode = generateCompanyTsCode();
+          const base64Content = btoa(unescape(encodeURIComponent(newCode)));
+
+          // 3. Commit update to GitHub
+          statusEl.textContent = 'جاري إرسال الـ Commit وتحديث المستودع على GitHub...';
+          const putRes = await fetch(\`https://api.github.com/repos/\${owner}/\${repo}/contents/src/config/company.ts\`, {
+            method: 'PUT',
+            headers: {
+              'Authorization': \`Bearer \${token}\`,
+              'Content-Type': 'application/json',
+              'Accept': 'application/vnd.github.v3+json',
+            },
+            body: JSON.stringify({
+              message: 'chore(content): update company configuration via ARAM Admin Portal',
+              content: base64Content,
+              sha: currentSha,
+              branch: 'main',
+            }),
+          });
+
+          if (!putRes.ok) {
+            const errData = await putRes.json();
+            throw new Error(errData.message || 'فشل تحديث الملف عبر GitHub API.');
+          }
+
+          statusEl.className = 'p-4 rounded-xl text-xs font-mono bg-emerald-950 text-emerald-200 border border-emerald-800 block';
+          statusEl.innerHTML = '✅ <strong>تم النشر بنجاح!</strong> تم دفع الـ Commit إلى فرع main على GitHub. سيبدأ البناء التلقائي في EasyPanel و GitHub Pages لتحديث الموقع الحي خلال ثوانٍ!';
+          showToast('🚀 تم حفظ ونشر التعديلات إلى GitHub بنجاح!');
+        } catch (err) {
+          statusEl.className = 'p-4 rounded-xl text-xs font-mono bg-red-950 text-red-200 border border-red-800 block';
+          statusEl.textContent = \`❌ خطأ: \${err.message}\`;
+          showToast(\`خطأ: \${err.message}\`, false);
+        }
+      });
+    </script>
+  </body>
+</html>
