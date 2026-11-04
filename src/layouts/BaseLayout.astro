@@ -177,6 +177,13 @@ const websiteSchema = {
       {locale === 'ar' ? 'الانتقال إلى المحتوى الرئيسي' : 'Skip to main content'}
     </a>
 
+    <!-- Optional Persistent Top Announcement Banner (configured via env or portal) -->
+    {COMPANY.announcement && COMPANY.announcement[locale] && (
+      <div class="bg-gradient-to-r from-cyan-600 to-teal-600 text-white text-xs sm:text-sm font-semibold py-2.5 px-4 text-center shadow-sm relative z-50">
+        <span>{COMPANY.announcement[locale]}</span>
+      </div>
+    )}
+
     <!-- Global Header -->
     <Header locale={locale} currentPath={currentPath} />
 

@@ -24,6 +24,24 @@ export interface ServiceDefinition {
   keyPoints: { ar: string[]; en: string[] };
 }
 
+// Helper to safely read environment variable overrides
+const getEnv = (key: string): string | undefined => {
+  try {
+    if (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env[key]) {
+      return import.meta.env[key];
+    }
+  } catch {}
+  try {
+    if (typeof process !== 'undefined' && process.env && process.env[key]) {
+      return process.env[key];
+    }
+  } catch {}
+  return undefined;
+};
+
+const envPhone = getEnv('OVERRIDE_PHONE');
+const envCleanPhone = envPhone ? envPhone.replace(/\+/g, '') : '9647733506506';
+
 export const COMPANY = {
   // Brand identity
   brandName: {
@@ -31,6 +49,12 @@ export const COMPANY = {
     en: 'ARAM',
   },
   
+  // Custom optional announcement banner (persists via env OVERRIDE_ANNOUNCEMENT_AR / EN)
+  announcement: {
+    ar: getEnv('OVERRIDE_ANNOUNCEMENT_AR') || null,
+    en: getEnv('OVERRIDE_ANNOUNCEMENT_EN') || null,
+  },
+
   // Exact legal English name as registered with Dun & Bradstreet (D-U-N-S)
   // Do NOT abbreviate or reorder.
   legalName: 'ARAM INFORMATION TECHNOLOGY LIMITED LIABILITY PRIVATE COMPANY',
@@ -70,7 +94,7 @@ export const COMPANY = {
       en: 'Karbala',
     },
     streetAddress: 'altaaleeb st.132',
-    fullAddressDisplay: 'altaaleeb st.132, Karbala, Iraq',
+    fullAddressDisplay: getEnv('OVERRIDE_ADDRESS') || 'altaaleeb st.132, Karbala, Iraq',
     publishStreetAddress: true,
     // Postal code remains null until confirmed by company founder
     postalCode: null,
@@ -78,12 +102,12 @@ export const COMPANY = {
 
   // Verified communication channel
   contact: {
-    phone: '+9647733506506',
-    whatsappNumber: '9647733506506',
-    whatsappUrl: 'https://wa.me/9647733506506',
-    telUrl: 'tel:+9647733506506',
+    phone: envPhone || '+9647733506506',
+    whatsappNumber: envCleanPhone,
+    whatsappUrl: `https://wa.me/${envCleanPhone}`,
+    telUrl: `tel:${envPhone || '+9647733506506'}`,
     // Public official email verified and confirmed by owner
-    email: 'contact@aram.lat',
+    email: getEnv('OVERRIDE_EMAIL') || 'contact@aram.lat',
     // Internal reference only; never rendered in public HTML
     dnbApplicationEmail: null as string | null,
   },
