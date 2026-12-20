@@ -1,9 +1,10 @@
 ---
+import { otpService } from '@/config/otp';
 import type { Locale } from '@/config/i18n';
 
 interface Props {
   locale: Locale;
-  productId: 'clinic' | 'run';
+  productId: 'clinic' | 'run' | 'otp';
   name: string;
   url: string;
   tagline: string;
@@ -14,6 +15,11 @@ const { locale, productId, name, url, tagline, description } = Astro.props;
 const isRtl = locale === 'ar';
 
 const isClinic = productId === 'clinic';
+const isOtp = productId === 'otp';
+const serviceId = isOtp ? otpService.id : isClinic ? 'booking-systems' : 'whatsapp-integration';
+const cta = isOtp ? otpService.ctaText[locale] : isClinic
+  ? (isRtl ? 'استكشف آرام كلينك' : 'Explore ARAM CLINIC')
+  : (isRtl ? 'استكشف حلول واتساب' : 'Explore WhatsApp Solutions');
 const badgeColor = isClinic
   ? 'bg-teal-50 text-teal-800 border-teal-200'
   : 'bg-cyan-50 text-cyan-800 border-cyan-200';
@@ -30,7 +36,7 @@ const iconBg = isClinic ? 'bg-teal-100 text-teal-700' : 'bg-cyan-100 text-cyan-7
     <!-- Header with badge & ownership tag -->
     <div class="flex items-center justify-between gap-3 mb-4">
       <div class={`w-12 h-12 rounded-xl ${iconBg} flex items-center justify-center font-bold text-base tracking-wider shrink-0`}>
-        {isClinic ? 'AC' : 'AR'}
+        {isOtp ? 'OTP' : isClinic ? 'AC' : 'AR'}
       </div>
       <span class={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${badgeColor}`}>
         {isRtl ? 'منتج تملكه آرام' : 'Proprietary Product'}
@@ -52,7 +58,14 @@ const iconBg = isClinic ? 'bg-teal-100 text-teal-700' : 'bg-cyan-100 text-cyan-7
 
     <!-- Operational Highlights -->
     <div class="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
-      {isClinic ? (
+      {isOtp ? otpService.keyPoints[locale].slice(1).map((point) => (
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-cyan-600 shrink-0" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>{point}</span>
+        </div>
+      )) : isClinic ? (
         <>
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4 text-teal-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -94,14 +107,14 @@ const iconBg = isClinic ? 'bg-teal-100 text-teal-700' : 'bg-cyan-100 text-cyan-7
       rel="noopener noreferrer"
       class={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white ${buttonColor} shadow-sm hover:shadow transition-all`}
     >
-      <span>{isRtl ? (isClinic ? 'استكشف آرام كلينك' : 'استكشف حلول واتساب') : (isClinic ? 'Explore ARAM CLINIC' : 'Explore WhatsApp Solutions')}</span>
+      <span>{cta}</span>
       <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
       </svg>
     </a>
 
     <a
-      href={isRtl ? `/contact/?service=${isClinic ? 'booking-systems' : 'whatsapp-integration'}` : `/en/contact/?service=${isClinic ? 'booking-systems' : 'whatsapp-integration'}`}
+      href={`${isRtl ? '' : '/en'}/contact/?service=${serviceId}`}
       class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200/80 transition-colors"
     >
       {isRtl ? 'طلب استفسار' : 'Inquire Now'}

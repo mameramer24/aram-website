@@ -10,7 +10,7 @@ const t = UI_TRANSLATIONS[locale];
 <BaseLayout
   locale={locale}
   title="About ARAM"
-  description="Learn about ARAM Information Technology LLC, registered legal corporate details, and proprietary governance over ARAM CLINIC and ARAM RUN."
+  description="Learn about ARAM and its products for medical booking, business messaging, and user verification."
   currentPath="en/about"
 >
   <!-- Page Header -->
@@ -23,7 +23,7 @@ const t = UI_TRANSLATIONS[locale];
         About ARAM
       </h1>
       <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-        An Iraqi information technology company delivering digital solutions for appointment scheduling, business communications, and software automation.
+        An information technology company delivering digital solutions for appointment scheduling, business communications, and software automation.
       </p>
     </div>
   </section>
@@ -42,94 +42,8 @@ const t = UI_TRANSLATIONS[locale];
             <strong>ARAM</strong> specializes in the engineering, implementation, and continuous development of software systems for commercial enterprises, healthcare centers, and service organizations. Our mission is to deploy practical, reliable technologies that enhance day-to-day administrative efficiency, streamline appointment intake workflows, and establish structured, responsible communication channels with clients and patients.
           </p>
           <p>
-            We adhere to modern software design standards ensuring stability, data integrity, and usability, tailored directly to the operational landscape in Iraq and the wider region.
+            We adhere to modern software design standards ensuring stability, data integrity, and usability, tailored to our customers’ needs.
           </p>
-        </div>
-      </div>
-
-      <!-- Verified Corporate Details Box (D&B Match) -->
-      <div class="rounded-3xl border border-slate-200/90 bg-slate-50 p-6 sm:p-8 space-y-6">
-        <div class="border-b border-slate-200 pb-4">
-          <span class="text-xs font-bold text-brand-700 uppercase tracking-wider block mb-1">
-            Corporate Records
-          </span>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
-            Registered Entity Information
-          </h2>
-          <p class="text-xs text-slate-500 mt-1">
-            Official details matching Dun & Bradstreet (D-U-N-S) corporate issuance records.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-          <!-- Legal English Name -->
-          <div class="md:col-span-2">
-            <span class="text-xs font-semibold text-slate-500 block mb-1">Registered Legal Entity Name:</span>
-            <div class="p-3 bg-white rounded-xl border border-slate-200 font-mono text-slate-900 font-semibold text-xs sm:text-sm break-words">
-              {COMPANY.legalName}
-            </div>
-          </div>
-
-          <!-- D-U-N-S Number -->
-          <div>
-            <span class="text-xs font-semibold text-slate-500 block mb-1">D-U-N-S Number (Universal Corporate ID):</span>
-            <div class="p-3 bg-white rounded-xl border border-slate-200 font-mono text-brand-700 font-bold text-base">
-              {COMPANY.dunsNumber}
-            </div>
-            <p class="text-[11px] text-slate-500 mt-1">
-              Verified business identifier issued by Dun & Bradstreet.
-            </p>
-          </div>
-
-          <!-- Founder & Title -->
-          <div>
-            <span class="text-xs font-semibold text-slate-500 block mb-1">Founder & Ownership:</span>
-            <div class="p-3 bg-white rounded-xl border border-slate-200 font-medium text-slate-900 text-sm">
-              <span class="font-bold">{COMPANY.founder.name}</span>
-              <span class="text-xs text-slate-500 block mt-0.5">{COMPANY.founder.title[locale]}</span>
-            </div>
-          </div>
-
-          <!-- Detailed Street Address -->
-          <div class="md:col-span-2">
-            <span class="text-xs font-semibold text-slate-500 block mb-1">Detailed Registered Street Address:</span>
-            <div class="p-3 bg-white rounded-xl border border-slate-200 text-slate-800 text-sm font-medium">
-              {COMPANY.address.fullAddressDisplay}
-            </div>
-            <p class="text-[11px] text-slate-500 mt-1">
-              City & Province: Karbala, Iraq.
-            </p>
-          </div>
-
-          <!-- Company Type -->
-          <div>
-            <span class="text-xs font-semibold text-slate-500 block mb-1">Legal Form:</span>
-            <div class="p-3 bg-white rounded-xl border border-slate-200 text-slate-800 text-xs sm:text-sm">
-              {COMPANY.companyType[locale]}
-            </div>
-          </div>
-
-          <!-- Primary Contact -->
-          <div>
-            <span class="text-xs font-semibold text-slate-500 block mb-1">Direct Contact Channel:</span>
-            <div class="p-3 bg-white rounded-xl border border-slate-200 text-slate-800 text-xs sm:text-sm font-mono">
-              <a href={COMPANY.contact.telUrl} class="hover:text-brand-600 transition-colors">
-                {COMPANY.contact.phone}
-              </a>
-            </div>
-          </div>
-
-          <!-- Official Email (Displayed conditionally if configured) -->
-          {COMPANY.contact.email && (
-            <div>
-              <span class="text-xs font-semibold text-slate-500 block mb-1">Official Email Address:</span>
-              <div class="p-3 bg-white rounded-xl border border-slate-200 text-slate-800 text-xs sm:text-sm font-mono">
-                <a href={`mailto:${COMPANY.contact.email}`} class="hover:text-brand-600 transition-colors">
-                  {COMPANY.contact.email}
-                </a>
-              </div>
-            </div>
-          )}
         </div>
       </div>
 
@@ -140,11 +54,11 @@ const t = UI_TRANSLATIONS[locale];
         </h2>
         <div class="prose prose-slate max-w-none text-slate-600 leading-relaxed space-y-4 text-base">
           <p>
-            ARAM clarifies to all commercial partners, verification reviewers, and clients that the following digital platforms are proprietary products owned and operated exclusively by the parent company, rather than distinct legal entities:
+            ARAM owns and operates these digital products.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="p-6 rounded-2xl bg-teal-50/50 border border-teal-100 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-lg font-bold text-slate-900">ARAM CLINIC</span>
@@ -153,7 +67,7 @@ const t = UI_TRANSLATIONS[locale];
               </a>
             </div>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Specialized digital appointment management and scheduling system for clinics, owned and operated by ARAM Information Technology LLC.
+              Specialized digital appointment management and scheduling system for clinics, owned and operated by ARAM Information Technology.
             </p>
           </div>
 
@@ -165,7 +79,18 @@ const t = UI_TRANSLATIONS[locale];
               </a>
             </div>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Automated WhatsApp business messaging integration service for opted-in clients, owned and operated by ARAM Information Technology LLC.
+              Automated WhatsApp business messaging integration service for opted-in clients, owned and operated by ARAM Information Technology.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-brand-50 border border-brand-100 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-lg font-bold text-slate-900">{COMPANY.products.otp.name}</span>
+              <a href={COMPANY.products.otp.url} target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-700 hover:underline">
+                aram.website ↗
+              </a>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {COMPANY.products.otp.desc[locale]}
             </p>
           </div>
         </div>

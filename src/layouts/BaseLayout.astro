@@ -42,26 +42,18 @@ const enAlternateUrl = rawPath
   ? `${COMPANY.domain}/en/${rawPath}/`
   : `${COMPANY.domain}/en/`;
 
-// Exact Schema.org Organization JSON-LD using strictly verified D&B fields
+// Schema.org organization details
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: COMPANY.legalName,
+  name: COMPANY.brandName.en,
   alternateName: [COMPANY.brandName.en, COMPANY.brandName.ar],
   url: COMPANY.domain,
   logo: `${COMPANY.domain}/images/aram-logo.png`,
-  duns: COMPANY.dunsNumber,
   founder: {
     '@type': 'Person',
     name: COMPANY.founder.name,
     jobTitle: COMPANY.founder.title.en,
-  },
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: COMPANY.address.streetAddress,
-    addressLocality: COMPANY.address.city.en,
-    addressRegion: COMPANY.address.state.en,
-    addressCountry: 'IQ',
   },
   contactPoint: {
     '@type': 'ContactPoint',
@@ -71,20 +63,12 @@ const organizationSchema = {
     ...(COMPANY.contact.email ? { email: COMPANY.contact.email } : {}),
   },
   ...(COMPANY.contact.email ? { email: COMPANY.contact.email } : {}),
-  owns: [
-    {
-      '@type': 'Product',
-      name: COMPANY.products.clinic.name,
-      url: COMPANY.products.clinic.url,
-      description: COMPANY.products.clinic.desc.en,
-    },
-    {
-      '@type': 'Product',
-      name: COMPANY.products.run.name,
-      url: COMPANY.products.run.url,
-      description: COMPANY.products.run.desc.en,
-    },
-  ],
+  owns: Object.values(COMPANY.products).map((product) => ({
+    '@type': 'Product',
+    name: product.name,
+    url: product.url,
+    description: product.desc.en,
+  })),
 };
 
 const websiteSchema = {
@@ -92,7 +76,7 @@ const websiteSchema = {
   '@type': 'WebSite',
   name: COMPANY.brandName[locale],
   url: COMPANY.domain,
-  inLanguage: locale === 'ar' ? 'ar-IQ' : 'en-US',
+  inLanguage: locale,
 };
 ---
 
@@ -122,7 +106,7 @@ const websiteSchema = {
     <meta name="msapplication-TileColor" content="#090d16" />
     <meta name="apple-mobile-web-app-title" content="آرام | ARAM" />
     <meta name="application-name" content="آرام | ARAM" />
-    <meta name="author" content="ARAM INFORMATION TECHNOLOGY LIMITED LIABILITY PRIVATE COMPANY" />
+    <meta name="author" content={COMPANY.brandName[locale]} />
 
     <!-- Open Graph / Facebook / WhatsApp / Telegram / LinkedIn -->
     <meta property="og:type" content="website" />
@@ -130,8 +114,8 @@ const websiteSchema = {
     <meta property="og:site_name" content={COMPANY.brandName[locale]} />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
-    <meta property="og:locale" content={locale === 'ar' ? 'ar_IQ' : 'en_US'} />
-    <meta property="og:locale:alternate" content={locale === 'ar' ? 'en_US' : 'ar_IQ'} />
+    <meta property="og:locale" content={locale === 'ar' ? 'ar' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'ar' ? 'en_US' : 'ar'} />
 
     <!-- High-Resolution Landscape Social Preview (1200x630) -->
     <meta property="og:image" content={`${COMPANY.domain}/images/aram-og.png`} />

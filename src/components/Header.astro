@@ -155,6 +155,27 @@ const isContact = cleanPath.includes('contact');
                 </p>
               </div>
             </a>
+            <a
+              href={COMPANY.products.otp.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-cyan-50/70 transition-colors group/item mt-1"
+            >
+              <div class="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                OTP
+              </div>
+              <div>
+                <div class="text-sm font-semibold text-slate-900 group-hover/item:text-cyan-800 flex items-center gap-1">
+                  <span>{COMPANY.products.otp.name}</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5 leading-snug">
+                  {COMPANY.products.otp.tagline[locale]}
+                </p>
+              </div>
+            </a>
           </div>
         </div>
 
@@ -281,6 +302,17 @@ const isContact = cleanPath.includes('contact');
           <span class="font-medium text-slate-900">ARAM RUN</span>
           <span class="text-xs text-cyan-800 bg-cyan-100 px-2 py-0.5 rounded">
             {locale === 'ar' ? 'حلول واتساب' : 'WhatsApp'}
+          </span>
+        </a>
+        <a
+          href={COMPANY.products.otp.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-between px-3 py-2 text-sm text-slate-700 hover:bg-cyan-50 rounded-lg mt-1"
+        >
+          <span class="font-medium text-slate-900">{COMPANY.products.otp.name}</span>
+          <span class="text-xs text-cyan-800 bg-cyan-100 px-2 py-0.5 rounded">
+            {locale === 'ar' ? 'رموز التحقق' : 'Verification'}
           </span>
         </a>
       </div>

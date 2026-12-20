@@ -1,10 +1,4 @@
-/**
- * Central Company Configuration for ARAM (آرام)
- * Domain: https://aram.lat
- * 
- * NOTE: This configuration strictly matches official corporate details and D&B records.
- * Fields marked null (e.g. postalCode, email) are omitted from public display until officially confirmed.
- */
+import { otpProduct, otpService } from './otp';
 
 export interface LocalizedString {
   ar: string;
@@ -55,49 +49,14 @@ export const COMPANY = {
     en: getEnv('OVERRIDE_ANNOUNCEMENT_EN') || null,
   },
 
-  // Exact legal English name as registered with Dun & Bradstreet (D-U-N-S)
-  // Do NOT abbreviate or reorder.
-  legalName: 'ARAM INFORMATION TECHNOLOGY LIMITED LIABILITY PRIVATE COMPANY',
-  
-  companyType: {
-    ar: 'شركة عراقية محدودة المسؤولية تعمل في تقنيات المعلومات',
-    en: 'Iraqi Private Limited Liability Information Technology Company',
-  },
-
   domain: 'https://aram.lat',
 
-  // Corporate D-U-N-S Number (Corporate identifier, not a partner/certification badge)
-  dunsNumber: '366894463',
-  displayDuns: true,
-
-  // Founder & Ownership (as verified by passport identity)
   founder: {
     name: 'MOHAMMED AMIR HADI ALHAJI',
     title: {
       ar: 'المؤسس والمالك',
       en: 'Founder and Owner',
     },
-  },
-
-  // Address: altaaleeb st.132, Karbala, Iraq
-  address: {
-    country: {
-      ar: 'العراق',
-      en: 'Iraq',
-    },
-    city: {
-      ar: 'كربلاء',
-      en: 'Karbala',
-    },
-    state: {
-      ar: 'كربلاء',
-      en: 'Karbala',
-    },
-    streetAddress: 'altaaleeb st.132',
-    fullAddressDisplay: getEnv('OVERRIDE_ADDRESS') || 'altaaleeb st.132, Karbala, Iraq',
-    publishStreetAddress: true,
-    // Postal code remains null until confirmed by company founder
-    postalCode: null,
   },
 
   // Verified communication channel
@@ -108,12 +67,11 @@ export const COMPANY = {
     telUrl: `tel:${envPhone || '+9647733506506'}`,
     // Public official email verified and confirmed by owner
     email: getEnv('OVERRIDE_EMAIL') || 'contact@aram.lat',
-    // Internal reference only; never rendered in public HTML
-    dnbApplicationEmail: null as string | null,
   },
 
   // Active Company Products
   products: {
+    otp: otpProduct,
     clinic: {
       name: 'ARAM CLINIC',
       url: 'https://aram.clinic',
@@ -140,7 +98,6 @@ export const COMPANY = {
     },
   },
 
-  // Four Core Services
   services: [
     {
       id: 'booking-systems',
@@ -310,6 +267,7 @@ export const COMPANY = {
         ],
       },
     },
+    otpService,
   ] as ServiceDefinition[],
 };
 

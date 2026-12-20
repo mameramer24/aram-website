@@ -34,11 +34,11 @@ const t = UI_TRANSLATIONS[locale];
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         
-        <!-- Left Side: Direct Contact Details & Registered Address -->
+        <!-- Left Side: Direct Contact Details -->
         <div class="lg:col-span-5 space-y-6">
           <div class="space-y-3">
             <h2 class="text-2xl font-bold text-slate-900 tracking-tight">
-              معلومات الاتصال والمقر
+              معلومات الاتصال
             </h2>
             <p class="text-sm text-slate-600 leading-relaxed">
               شاركنا استفسارك عبر واتساب، وسيرد عليك الفريق المختص لمناقشة متطلبات مشروعك بكل وضوح.
@@ -130,26 +130,6 @@ const t = UI_TRANSLATIONS[locale];
               </a>
             )}
 
-            <!-- Detailed Registered Address Card -->
-            <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-2">
-              <div class="flex items-center gap-2 text-slate-900 font-bold text-sm">
-                <svg class="w-4 h-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <span>العنوان التفصيلي ومقر الشركة</span>
-              </div>
-              <p class="text-xs text-slate-500">
-                العنوان المسجل رسمياً والمطابق لبيانات طلب Dun & Bradstreet:
-              </p>
-              <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs font-mono font-medium text-slate-900 force-ltr">
-                {COMPANY.address.fullAddressDisplay}
-              </div>
-              <div class="pt-1 flex items-center justify-between text-[11px] text-slate-500">
-                <span>المحافظة: كربلاء، العراق</span>
-                <span class="font-mono">D-U-N-S: {COMPANY.dunsNumber}</span>
-              </div>
-            </div>
 
           </div>
         </div>

@@ -153,7 +153,7 @@ const repoName = import.meta.env.PUBLIC_GITHUB_REPO_NAME || 'aram-website';
             📦 المنتجات (Clinic & Run)
           </button>
           <button data-tab="tab-services" class="tab-btn px-4 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition shrink-0">
-            💼 الخدمات الأربع
+            💼 الخدمات
           </button>
           <button data-tab="tab-github" class="tab-btn px-4 py-2 rounded-xl text-emerald-400 hover:bg-emerald-950/40 border border-emerald-900/50 transition shrink-0">
             🚀 النشر المباشر إلى GitHub
@@ -168,8 +168,8 @@ const repoName = import.meta.env.PUBLIC_GITHUB_REPO_NAME || 'aram-website';
           <!-- TAB 1: General & Legal Identity -->
           <section id="tab-general" class="tab-content space-y-6">
             <div class="border-b border-slate-800 pb-4">
-              <h2 class="text-xl font-bold text-white">البيانات القانونية وهوية الشركة</h2>
-              <p class="text-xs text-slate-400 mt-1">المعلومات المطابقة لسجلات D&B والبيانات المسجلة رسمياً.</p>
+              <h2 class="text-xl font-bold text-white">هوية الشركة</h2>
+              <p class="text-xs text-slate-400 mt-1">إعدادات اسم العلامة التجارية وبيانات المؤسس.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -182,26 +182,13 @@ const repoName = import.meta.env.PUBLIC_GITHUB_REPO_NAME || 'aram-website';
                 <input type="text" id="brandNameEn" value={COMPANY.brandName.en} class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-cyan-500 force-ltr" />
               </div>
 
-              <div class="md:col-span-2">
-                <label class="block text-xs font-semibold text-slate-300 mb-2">الاسم القانوني الكامل المسجل (D&B Legal Name):</label>
-                <input type="text" id="legalName" value={COMPANY.legalName} class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-mono focus:ring-2 focus:ring-cyan-500 force-ltr" />
-                <p class="text-[11px] text-slate-500 mt-1">يُفضل عدم تغييره إلا إذا حدث تعديل رسمي على سجلات Dun & Bradstreet.</p>
-              </div>
+
 
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-2">رقم D-U-N-S Number:</label>
-                <input type="text" id="dunsNumber" value={COMPANY.dunsNumber} class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-mono focus:ring-2 focus:ring-cyan-500 force-ltr" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-2">اسم المؤسس والمالك (حسب الجواز):</label>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">اسم المؤسس والمالك:</label>
                 <input type="text" id="founderName" value={COMPANY.founder.name} class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold focus:ring-2 focus:ring-cyan-500 force-ltr" />
               </div>
 
-              <div class="md:col-span-2">
-                <label class="block text-xs font-semibold text-slate-300 mb-2">العنوان المسجل (Street Address):</label>
-                <input type="text" id="fullAddressDisplay" value={COMPANY.address.fullAddressDisplay} class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-mono focus:ring-2 focus:ring-cyan-500 force-ltr" />
-              </div>
             </div>
           </section>
 
@@ -316,15 +303,15 @@ const repoName = import.meta.env.PUBLIC_GITHUB_REPO_NAME || 'aram-website';
             </div>
           </section>
 
-          <!-- TAB 5: Four Core Services -->
+          <!-- TAB 5: Services -->
           <section id="tab-services" class="tab-content hidden space-y-6">
             <div class="border-b border-slate-800 pb-4">
-              <h2 class="text-xl font-bold text-white">الخدمات الأربع الرئيسية</h2>
-              <p class="text-xs text-slate-400 mt-1">تعديل عناوين وميزات الخدمات المعروضة للعملاء.</p>
+              <h2 class="text-xl font-bold text-white">الخدمات القابلة للتعديل</h2>
+              <p class="text-xs text-slate-400 mt-1">تعديل عناوين وأوصاف الخدمات. تُدار بيانات ARAM OTP في ملف otp.ts.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {COMPANY.services.map((svc, idx) => (
+              {COMPANY.services.filter((service) => service.product !== COMPANY.products.otp.name).map((svc, idx) => (
                 <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
                   <div class="flex items-center justify-between">
                     <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-cyan-950 text-cyan-400 border border-cyan-800">
@@ -536,10 +523,7 @@ const repoName = import.meta.env.PUBLIC_GITHUB_REPO_NAME || 'aram-website';
       function generateCompanyTsCode() {
         const brandNameAr = document.getElementById('brandNameAr').value;
         const brandNameEn = document.getElementById('brandNameEn').value;
-        const legalName = document.getElementById('legalName').value;
-        const dunsNumber = document.getElementById('dunsNumber').value;
         const founderName = document.getElementById('founderName').value;
-        const fullAddressDisplay = document.getElementById('fullAddressDisplay').value;
         const contactEmail = document.getElementById('contactEmail').value.trim();
         const contactPhone = document.getElementById('contactPhone').value;
         const whatsappUrl = document.getElementById('whatsappUrl').value;
@@ -556,81 +540,54 @@ const repoName = import.meta.env.PUBLIC_GITHUB_REPO_NAME || 'aram-website';
  * Updated via ARAM Admin Portal
  */
 
-export interface CompanyConfig {
-  brandName: {
-    ar: string;
-    en: string;
-  };
-  legalName: string;
-  companyType: {
-    ar: string;
-    en: string;
-  };
-  domain: string;
-  dunsNumber: string;
-  displayDuns: boolean;
-  founder: {
-    name: string;
-    title: {
-      ar: string;
-      en: string;
-    };
-  };
-  address: {
-    country: { ar: string; en: string };
-    city: { ar: string; en: string };
-    state: { ar: string; en: string };
-    streetAddress: string;
-    fullAddressDisplay: string;
-    publishStreetAddress: boolean;
-    postalCode: string | null;
-  };
-  contact: {
-    phone: string;
-    whatsappNumber: string;
-    whatsappUrl: string;
-    telUrl: string;
-    email: string | null;
-    dnbApplicationEmail: string | null;
-  };
-  products: {
-    clinic: {
-      name: string;
-      url: string;
-      tagline: { ar: string; en: string };
-      desc: { ar: string; en: string };
-    };
-    run: {
-      name: string;
-      url: string;
-      tagline: { ar: string; en: string };
-      desc: { ar: string; en: string };
-    };
-  };
-  services: Array<{
-    id: number;
-    tag: string;
-    title: { ar: string; en: string };
-    subtitle: { ar: string; en: string };
-    description: { ar: string; en: string };
-    points: { ar: string[]; en: string[] };
-    relatedProduct?: { name: string; url: string };
-  }>;
+import { otpProduct, otpService } from './otp';
+
+export interface LocalizedString {
+  ar: string;
+  en: string;
 }
 
-export const COMPANY: CompanyConfig = {
+export interface ServiceDefinition {
+  id: string;
+  title: LocalizedString;
+  shortDesc: LocalizedString;
+  fullDesc: LocalizedString;
+  product?: string;
+  productUrl?: string;
+  ctaText: LocalizedString;
+  inquiryText: LocalizedString;
+  targetAudience: LocalizedString;
+  keyPoints: { ar: string[]; en: string[] };
+}
+
+// Helper to safely read environment variable overrides
+const getEnv = (key: string): string | undefined => {
+  try {
+    if (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env[key]) {
+      return import.meta.env[key];
+    }
+  } catch {}
+  try {
+    if (typeof process !== 'undefined' && process.env && process.env[key]) {
+      return process.env[key];
+    }
+  } catch {}
+  return undefined;
+};
+
+const envPhone = getEnv('OVERRIDE_PHONE');
+const envCleanPhone = envPhone ? envPhone.replace(/\\+/g, '') : '9647733506506';
+
+export const COMPANY = {
   brandName: {
     ar: ${JSON.stringify(brandNameAr)},
     en: ${JSON.stringify(brandNameEn)},
   },
-  legalName: ${JSON.stringify(legalName)},
-  companyType: {
-    ar: 'شركة عراقية محدودة المسؤولية تعمل في تقنيات المعلومات',
-    en: 'Iraqi Private Limited Liability Information Technology Company',
+  announcement: {
+    ar: getEnv('OVERRIDE_ANNOUNCEMENT_AR') || null,
+    en: getEnv('OVERRIDE_ANNOUNCEMENT_EN') || null,
   },
   domain: 'https://aram.lat',
-  dunsNumber: ${JSON.stringify(dunsNumber)},
-  displayDuns: true,
   founder: {
     name: ${JSON.stringify(founderName)},
     title: {
@@ -638,24 +595,15 @@ export const COMPANY: CompanyConfig = {
       en: 'Founder and Owner',
     },
   },
-  address: {
-    country: { ar: 'العراق', en: 'Iraq' },
-    city: { ar: 'كربلاء', en: 'Karbala' },
-    state: { ar: 'كربلاء', en: 'Karbala' },
-    streetAddress: 'altaaleeb st.132',
-    fullAddressDisplay: ${JSON.stringify(fullAddressDisplay)},
-    publishStreetAddress: true,
-    postalCode: null,
-  },
   contact: {
-    phone: ${JSON.stringify(contactPhone)},
-    whatsappNumber: '9647733506506',
-    whatsappUrl: ${JSON.stringify(whatsappUrl)},
-    telUrl: ${JSON.stringify(telUrl)},
-    email: ${contactEmail ? JSON.stringify(contactEmail) : 'null'},
-    dnbApplicationEmail: null,
+    phone: envPhone || ${JSON.stringify(contactPhone)},
+    whatsappNumber: envPhone ? envCleanPhone : ${JSON.stringify(contactPhone.replace(/[^0-9]/g, ''))},
+    whatsappUrl: envPhone ? 'https://wa.me/' + envCleanPhone : ${JSON.stringify(whatsappUrl)},
+    telUrl: envPhone ? 'tel:' + envPhone : ${JSON.stringify(telUrl)},
+    email: getEnv('OVERRIDE_EMAIL') || ${contactEmail ? JSON.stringify(contactEmail) : 'null'},
   },
   products: {
+    otp: otpProduct,
     clinic: {
       name: 'ARAM CLINIC',
       url: ${JSON.stringify(clinicUrl)},
@@ -850,7 +798,8 @@ export const COMPANY: CompanyConfig = {
         ],
       },
     },
-  ],
+    otpService,
+  ] as ServiceDefinition[],
 };
 `;
       }

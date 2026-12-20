@@ -11,7 +11,7 @@ export const UI_TRANSLATIONS = {
       siteTitle: 'آرام — حلول تقنية تنظّم أعمالك وتقرّبك من عملائك',
       siteDescription: 'الموقع الرسمي لشركة آرام (ARAM). حلول برمجية مبتكرة للحجز الآلي وتنظيم المواعيد، تكامل وأتمتة واتساب، وتصميم المنظومات المخصصة والذكاء الاصطناعي.',
       ogTitle: 'آرام | ARAM — حلول تقنية تنظّم أعمالك وتقرّبك من عملائك',
-      ogDescription: 'شركة آرام لتكنولوجيا المعلومات المحدودة — المنصة الرسمية والجهة المطورة لمنظومة ARAM CLINIC لإدارة العيادات والحجوزات ومنصة ARAM RUN لأتمتة محادثات واتساب للأعمال.',
+      ogDescription: 'منصات آرام للحجز الطبي وأتمتة التواصل وإرسال رموز التحقق عبر واتساب وSMS.',
     },
     nav: {
       home: 'الرئيسية',
@@ -56,14 +56,7 @@ export const UI_TRANSLATIONS = {
     },
     aboutSection: {
       title: 'عن آرام',
-      subtitle: 'شركة عراقية متخصصة في تقنيات المعلومات والأتمتة البرمجية',
-      legalTitle: 'البيانات الرسمية والقانونية',
-      legalDesc: 'نلتزم بالشفافية الكاملة في تقديم بيانات شركتنا بما يتوافق مع سجلات الأعمال ومعرّفات التوثيق المعتمدة.',
-      founderLabel: 'المؤسس والمالك',
-      dunsLabel: 'رقم D-U-N-S',
-      dunsDesc: 'معرّف شركة معتمد لدى Dun & Bradstreet للأعمال والمنشآت',
-      companyTypeLabel: 'طبيعة الشركة',
-      headquartersLabel: 'المقر الرئيسي',
+      subtitle: 'شركة متخصصة في تقنيات المعلومات والأتمتة البرمجية',
       readMore: 'اقرأ المزيد عن الشركة',
     },
     ctaBanner: {
@@ -96,21 +89,21 @@ export const UI_TRANSLATIONS = {
       },
     },
     footer: {
-      brandDesc: 'شركة عراقية محدودة المسؤولية متخصصة في تطوير حلول البرمجيات، أتمتة التواصل، وأنظمة الحجز الطبي والذكاء الاصطناعي.',
+      brandDesc: 'شركة متخصصة في تطوير حلول البرمجيات، أتمتة التواصل، وأنظمة الحجز الطبي والذكاء الاصطناعي.',
       quickLinks: 'روابط الموقع',
       productsTitle: 'منتجات آرام',
       legalTitle: 'البيانات والسياسات',
       contactTitle: 'بيانات التواصل',
       copyright: 'جميع الحقوق محفوظة لشركة آرام لتكنولوجيا المعلومات',
-      legalNotice: 'منتجات ARAM CLINIC وARAM RUN تملكها وتشغلها شركة آرام بالكامل.',
+      legalNotice: 'تملك آرام منتجات ARAM CLINIC وARAM RUN وARAM OTP وتشغّلها.',
     },
   },
   en: {
     meta: {
       siteTitle: 'ARAM — Technology that organizes your business and connects you with your customers',
-      siteDescription: 'Official website of ARAM Information Technology LLC. Dedicated solutions for automated medical booking, WhatsApp API integration, and custom AI systems.',
+      siteDescription: 'Official website of ARAM Information Technology. Dedicated solutions for automated medical booking, WhatsApp API integration, and custom AI systems.',
       ogTitle: 'ARAM | آرام — Technology that organizes your business and connects you with your customers',
-      ogDescription: 'ARAM Information Technology Limited Liability Company — Official platform and owner of ARAM CLINIC for medical scheduling and ARAM RUN for WhatsApp Cloud integration.',
+      ogDescription: 'ARAM platforms for medical booking, business messaging, and verification codes over WhatsApp and SMS.',
     },
     nav: {
       home: 'Home',
@@ -155,14 +148,7 @@ export const UI_TRANSLATIONS = {
     },
     aboutSection: {
       title: 'About ARAM',
-      subtitle: 'An Iraqi information technology company specializing in software systems and workflow automation',
-      legalTitle: 'Official Corporate Details',
-      legalDesc: 'We maintain total transparency regarding our corporate identity, adhering strictly to official business registry and verification standards.',
-      founderLabel: 'Founder & Owner',
-      dunsLabel: 'D-U-N-S Number',
-      dunsDesc: 'Universal corporate identifier assigned by Dun & Bradstreet',
-      companyTypeLabel: 'Company Type',
-      headquartersLabel: 'Headquarters',
+      subtitle: 'An information technology company specializing in software systems and workflow automation',
       readMore: 'Read More About ARAM',
     },
     ctaBanner: {
@@ -195,13 +181,13 @@ export const UI_TRANSLATIONS = {
       },
     },
     footer: {
-      brandDesc: 'An Iraqi limited liability information technology company developing custom software, messaging automation, healthcare scheduling, and applied AI systems.',
+      brandDesc: 'An information technology company developing custom software, messaging automation, healthcare scheduling, and applied AI systems.',
       quickLinks: 'Navigation',
       productsTitle: 'ARAM Products',
       legalTitle: 'Corporate & Legal',
       contactTitle: 'Direct Contact',
-      copyright: 'All rights reserved to ARAM Information Technology LLC',
-      legalNotice: 'ARAM CLINIC and ARAM RUN are proprietary products owned and operated exclusively by ARAM.',
+      copyright: 'All rights reserved to ARAM Information Technology',
+      legalNotice: 'ARAM owns and operates ARAM CLINIC, ARAM RUN, and ARAM OTP.',
     },
   },
 };

@@ -40,38 +40,15 @@ const currentYear = new Date().getFullYear();
               {locale === 'ar' ? 'آرام' : 'ARAM'}
             </span>
             <span class="text-xs font-medium text-slate-400">
-              {COMPANY.companyType[locale]}
+              {locale === 'ar' ? 'لتقنيات المعلومات' : 'Information Technology'}
             </span>
           </div>
         </a>
-
-        <!-- Verbatim Legal English Name with graceful text wrapping -->
-        <div class="pt-2">
-          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">
-            {locale === 'ar' ? 'الاسم التجاري والقانوني الكامل المسجل (D&B):' : 'Registered Legal Entity Name:'}
-          </span>
-          <p class="text-xs font-mono font-medium text-slate-200 leading-relaxed break-words [overflow-wrap:anywhere] force-ltr bg-slate-800/80 p-2.5 rounded-lg border border-slate-700/60 max-w-full">
-            {COMPANY.legalName}
-          </p>
-        </div>
 
         <p class="text-sm text-slate-400 leading-relaxed">
           {t.footer.brandDesc}
         </p>
 
-        <!-- D-U-N-S & Founder Details -->
-        <div class="pt-2 flex flex-wrap gap-2.5 text-xs">
-          {COMPANY.displayDuns && (
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700 shrink-0">
-              <span class="text-slate-400">D-U-N-S:</span>
-              <span class="font-mono font-semibold text-brand-300 force-ltr">{COMPANY.dunsNumber}</span>
-            </div>
-          )}
-          <div class="inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
-            <span class="text-slate-400">{COMPANY.founder.title[locale]}:</span>
-            <span class="font-semibold text-slate-200 force-ltr break-words">{COMPANY.founder.name}</span>
-          </div>
-        </div>
       </div>
 
       <!-- Quick Navigation Links -->
@@ -141,6 +118,12 @@ const currentYear = new Date().getFullYear();
               {locale === 'ar' ? 'حلول واتساب والتواصل' : 'WhatsApp messaging workflows'}
             </span>
           </li>
+          <li>
+            <a href={COMPANY.products.otp.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-medium text-slate-200 hover:text-brand-300 transition-colors">
+              {COMPANY.products.otp.name}
+            </a>
+            <span class="block text-xs text-slate-400 mt-0.5">{COMPANY.products.otp.tagline[locale]}</span>
+          </li>
         </ul>
       </div>
 
@@ -151,17 +134,6 @@ const currentYear = new Date().getFullYear();
         </h3>
         
         <div class="space-y-2 text-sm text-slate-300">
-          <!-- Street Address with LTR preservation -->
-          <div class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <span class="force-ltr text-xs text-slate-300 font-medium">
-              {COMPANY.address.fullAddressDisplay}
-            </span>
-          </div>
-
           <!-- Phone link -->
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4 text-brand-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -204,7 +176,7 @@ const currentYear = new Date().getFullYear();
       <div class="text-center md:text-start min-w-0 max-w-full">
         <p class="font-medium text-slate-400 break-words">{t.footer.legalNotice}</p>
         <p class="mt-1 break-words leading-relaxed text-slate-400">
-          © {currentYear} <span class="force-ltr font-mono text-slate-300">{COMPANY.legalName}</span>. {t.footer.copyright}.
+          © {currentYear} {t.footer.copyright}.
         </p>
       </div>
 
