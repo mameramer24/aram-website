@@ -193,6 +193,10 @@ const isRtl = locale === 'ar';
   const nameInput = document.getElementById('client-name');
   const orgInput = document.getElementById('client-org');
   const serviceSelect = document.getElementById('client-service');
+  const requestedService = new URLSearchParams(window.location.search).get('service');
+  if (requestedService && serviceSelect && Array.from(serviceSelect.options).some((option) => option.value === requestedService)) {
+    serviceSelect.value = requestedService;
+  }
   const detailsInput = document.getElementById('client-details');
   const charCounter = document.getElementById('char-counter');
   const previewText = document.getElementById('message-preview-text');
