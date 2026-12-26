@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { COMPANY, type ServiceDefinition } from '@/config/company';
+import type { Locale } from '@/config/i18n';
+import { answers } from '@/config/serviceAnswers';
+
+interface Props { locale: Locale; service: ServiceDefinition }
+const { locale, service } = Astro.props;
+const ar = locale === 'ar';
+const base = ar ? '/' : '/en/';
+const path = base + 'services/' + service.id + '/';
+const [question,answer] = answers[service.id][locale];
+const name = service.title[locale];
+const title = service.product && !name.includes(service.product) ? service.product + ' — ' + name : name;
+const schema = {
+  '@context':'https://schema.org',
+  '@type':'Service',
+  '@id': COMPANY.domain + path + '#service',
+  url: COMPANY.domain + path,
+  name: title,
+  serviceType: name,
+  description: service.fullDesc[locale],
+  provider: { '@id': COMPANY.domain + '/#organization' },
+};
+---
+<BaseLayout locale={locale} currentPath={path.slice(1,-1)} title={title} description={service.shortDesc[locale]}>
+  <script slot="schema" type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  <article>
+    <div class="intro">
+      <div class="measure">
+        <a href={base+'services/#'+service.id}>{ar?'جميع خدمات آرام':'All ARAM services'}</a>
+        {service.product && <bdi>{service.product}</bdi>}
+        <h1>{name}</h1>
+        <p>{service.fullDesc[locale]}</p>
+      </div>
+    </div>
+    <div class="measure body-copy">
+      <h2>{question}</h2>
+      <p>{answer}</p>
+      <h2>{ar?'لمن تناسب هذه الخدمة؟':'Who is this for?'}</h2>
+      <p>{service.targetAudience[locale]}</p>
+      <h2>{ar?'ما الذي تشمله الخدمة؟':'What does the service include?'}</h2>
+      <ul>{service.keyPoints[locale].map(point=><li>{point}</li>)}</ul>
+      <div class="contact-links">
+        <a href={base+'contact/?service='+service.id+'#whatsapp-inquiry-form'}>{ar?'استفسر عن الخدمة':'Ask about this service'}</a>
+        {service.productUrl && <a href={service.productUrl}>{service.ctaText[locale]} ↗</a>}
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .measure{width:min(88%,800px);margin:auto;font-size:clamp(16px,1.6vw,19px);line-height:1.85}
+  .intro{background:#071822;color:#d9ebee;padding:36px 0 56px}
+  .intro a{display:block;width:fit-content;color:#58e4de;padding-block:8px;margin-bottom:22px;text-decoration:underline;text-underline-offset:5px}
+  bdi{color:#58e4de;font-weight:600}
+  h1,h2{font-weight:700;line-height:1.4;margin-bottom:14px}
+  h1{font-size:clamp(30px,4vw,52px);color:white}
+  h2{font-size:clamp(22px,2.5vw,29px);margin-top:32px;color:#071822}
+  .body-copy{padding:8px 0 64px;color:#35495b}
+  ul{list-style:disc;padding-inline-start:22px}
+  li::marker{color:#08737a}
+  .contact-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+  .contact-links a{border-radius:30px;border:1px solid #08737a;color:#075d68;padding:10px 22px;font-weight:600}
+  .contact-links a:first-child{background:#076670;color:white}
+  .contact-links a:hover{text-decoration:underline}
+</style>

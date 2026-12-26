@@ -8,10 +8,10 @@ export type Locale = 'ar' | 'en';
 export const UI_TRANSLATIONS = {
   ar: {
     meta: {
-      siteTitle: 'آرام — حلول تقنية تنظّم أعمالك وتقرّبك من عملائك',
+      siteTitle: 'آرام لتكنولوجيا المعلومات | تطبيقات وحلول أعمال في العراق',
       siteDescription: 'خدمات آرام لنشر التطبيقات، ورموز التحقق ARAM OTP، وبطاقات ولاء، وتطبيق عقار، ومنصة CarGo، والحجز الطبي وأتمتة واتساب والذكاء الاصطناعي.',
-      ogTitle: 'آرام | ARAM — حلول تقنية تنظّم أعمالك وتقرّبك من عملائك',
-      ogDescription: 'منصات آرام للحجز الطبي وأتمتة التواصل وإرسال رموز التحقق عبر واتساب وSMS.',
+      ogTitle: 'آرام لتكنولوجيا المعلومات',
+      ogDescription: 'شركة عراقية تطوّر تطبيقات ومنصات لإدارة الأعمال والتواصل مع العملاء وأتمتة الخدمات.',
     },
     nav: {
       home: 'الرئيسية',
@@ -100,10 +100,10 @@ export const UI_TRANSLATIONS = {
   },
   en: {
     meta: {
-      siteTitle: 'ARAM — Technology that organizes your business and connects you with your customers',
+      siteTitle: 'ARAM Information Technology | Business Software in Iraq',
       siteDescription: 'Explore app publishing, ARAM OTP, Walaa loyalty cards, Aqar real estate, CarGo maintenance, clinic booking, WhatsApp and AI services.',
-      ogTitle: 'ARAM | آرام — Technology that organizes your business and connects you with your customers',
-      ogDescription: 'ARAM platforms for medical booking, business messaging, and verification codes over WhatsApp and SMS.',
+      ogTitle: 'ARAM Information Technology',
+      ogDescription: 'An Iraqi software company building apps and platforms for business operations, customer messaging and automation.',
     },
     nav: {
       home: 'Home',

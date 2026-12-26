@@ -27,12 +27,8 @@ export default defineConfig({
           en: 'en',
         },
       },
-      filter: (page) =>
-        !page.includes('/404') &&
-        !page.includes('portal') &&
-        !page.includes('admin') &&
-        !page.includes('manage') &&
-        !page.includes('secret'),
+      // Include only public routes, irrespective of the configured admin slug.
+      filter: (page) => /^\/(?:en\/)?(?:(?:about|contact|privacy|terms|services(?:\/[a-z0-9-]+)?)\/)?$/.test(new URL(page).pathname),
     }),
   ],
 });
