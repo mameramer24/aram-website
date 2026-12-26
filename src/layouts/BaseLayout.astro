@@ -23,10 +23,14 @@ const t = UI_TRANSLATIONS[locale];
 const isRtl = locale === 'ar';
 const dir = isRtl ? 'rtl' : 'ltr';
 
-const pageTitle = title ? `${title} | ${COMPANY.brandName[locale]}` : t.meta.siteTitle;
-const pageDescription = description || t.meta.siteDescription;
-const ogTitle = title ? `${title} | ${t.meta.ogTitle}` : t.meta.ogTitle;
-const ogDescription = description || t.meta.ogDescription;
+const isHome = !currentPath || currentPath === 'en';
+const pageTitle = title && !isHome ? `${title} | ${COMPANY.brandName[locale]}` : t.meta.siteTitle;
+const pageDescription = isHome ? t.meta.ogDescription : description || t.meta.siteDescription;
+const ogTitle = isHome ? t.meta.ogTitle : pageTitle;
+const shareImage = `${COMPANY.domain}/images/aram-share.jpg`;
+const shareSquare = `${COMPANY.domain}/images/aram-share-square.jpg`;
+const shareAlt = isRtl ? 'شعار آرام فوق الماء واسم الشركة بالعربية والإنجليزية' : 'ARAM logo above water with the company name in Arabic and English';
+const ogDescription = pageDescription;
 
 // Canonical and alternate URLs
 const rawPath = currentPath.replace(/^\/+|\/+$/g, '').replace(/^en\/?/, '');
@@ -46,8 +50,11 @@ const enAlternateUrl = rawPath
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: COMPANY.brandName.en,
-  alternateName: [COMPANY.brandName.en, COMPANY.brandName.ar],
+  '@id': `${COMPANY.domain}/#organization`,
+  name: COMPANY.brandName[locale],
+  alternateName: COMPANY.brandName[isRtl ? 'en' : 'ar'],
+  description: t.meta.ogDescription,
+  address: { '@type': 'PostalAddress', addressLocality: isRtl ? 'كربلاء' : 'Karbala', addressCountry: 'IQ' },
   url: COMPANY.domain,
   logo: `${COMPANY.domain}/images/aram-logo.png`,
   founder: {
@@ -67,16 +74,18 @@ const organizationSchema = {
     '@type': 'Product',
     name: product.name,
     url: product.url,
-    description: product.desc.en,
+    description: product.desc[locale],
   })),
 };
 
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${COMPANY.domain}/#website`,
+  publisher: { '@id': organizationSchema['@id'] },
   name: COMPANY.brandName[locale],
   url: COMPANY.domain,
-  inLanguage: locale,
+  inLanguage: ['ar', 'en'],
 };
 ---
 
@@ -88,13 +97,18 @@ const websiteSchema = {
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
 
-    <!-- Canonical URL -->
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    {rawPath === '404' ? <meta name="robots" content="noindex" /> : (
+    <>
+    <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Hreflang Alternates -->
     <link rel="alternate" hreflang="ar" href={arAlternateUrl} />
     <link rel="alternate" hreflang="en" href={enAlternateUrl} />
-    <link rel="alternate" hreflang="x-default" href={`${COMPANY.domain}/`} />
+    <link rel="alternate" hreflang="x-default" href={arAlternateUrl} />
+    </>
+    )}
 
     <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -118,27 +132,27 @@ const websiteSchema = {
     <meta property="og:locale:alternate" content={locale === 'ar' ? 'en_US' : 'ar'} />
 
     <!-- High-Resolution Landscape Social Preview (1200x630) -->
-    <meta property="og:image" content={`${COMPANY.domain}/images/aram-og.png`} />
-    <meta property="og:image:secure_url" content={`${COMPANY.domain}/images/aram-og.png`} />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:secure_url" content={shareImage} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="آرام ARAM — حلول تقنية تنظّم أعمالك وتقرّبك من عملائك" />
+    <meta property="og:image:alt" content={shareAlt} />
 
     <!-- Square Social Preview (600x600) for WhatsApp and compact chat cards -->
-    <meta property="og:image" content={`${COMPANY.domain}/images/aram-og-square.png`} />
-    <meta property="og:image:secure_url" content={`${COMPANY.domain}/images/aram-og-square.png`} />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image" content={shareSquare} />
+    <meta property="og:image:secure_url" content={shareSquare} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="600" />
     <meta property="og:image:height" content="600" />
-    <meta property="og:image:alt" content="شعار شركة آرام — ARAM" />
+    <meta property="og:image:alt" content={shareAlt} />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={ogDescription} />
-    <meta name="twitter:image" content={`${COMPANY.domain}/images/aram-og.png`} />
-    <meta name="twitter:image:alt" content="آرام ARAM — حلول تقنية تنظّم أعمالك وتقرّبك من عملائك" />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareAlt} />
 
     <!-- Google Web Fonts: Preconnect & Load IBM Plex Sans Arabic + Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -151,6 +165,7 @@ const websiteSchema = {
     <!-- Structured Data JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    <slot name="schema" />
   </head>
   <body class="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900 font-ar selection:bg-brand-500/20 selection:text-slate-900 overflow-x-hidden">
     <!-- Skip to main content link for keyboard accessibility -->

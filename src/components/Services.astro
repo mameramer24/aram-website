@@ -36,6 +36,7 @@ const services = [...COMPANY.services].sort((a,b)=>rank(a.id)-rank(b.id));
               <a class="action" href={base+'contact/?service='+service.id+'#whatsapp-inquiry-form'}>
                 {service.productUrl ? (ar?'استفسر عن الخدمة':'Ask about this service') : service.ctaText[locale]}
               </a>
+              <a class="external" href={base+'services/'+service.id+'/'}>{ar?'تفاصيل الخدمة والأسئلة الشائعة':'View service details'}</a>
               {service.productUrl && <a href={service.productUrl} class="external" target="_blank" rel="noopener noreferrer">
                 {service.ctaText[locale]} ↗
               </a>}
