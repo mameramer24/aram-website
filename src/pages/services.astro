@@ -11,7 +11,7 @@ const t = UI_TRANSLATIONS[locale];
 <BaseLayout
   locale={locale}
   title="خدماتنا"
-  description="تعرف على خدمات شركة آرام في الحجز الآلي للعيادات، تكامل وأتمتة واتساب، رموز التحقق عبر واتساب وSMS، إدارة الترويج، وهندسة أنظمة الذكاء الاصطناعي المخصصة."
+  description={t.meta.siteDescription}
   currentPath="services"
 >
   <!-- Page Hero Header -->
@@ -24,7 +24,7 @@ const t = UI_TRANSLATIONS[locale];
         خدمات وحلول آرام
       </h1>
       <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-        نقدم حلولاً برمجية مدروسة لمساعدة العيادات والشركات على تنظيم عملياتها اليومية، وتحسين قنوات التواصل مع المستفيدين.
+        {t.meta.siteDescription}
       </p>
     </div>
   </section>

@@ -540,6 +540,7 @@ const repoName = import.meta.env.PUBLIC_GITHUB_REPO_NAME || 'aram-website';
  * Updated via ARAM Admin Portal
  */
 
+import { platforms } from './platforms';
 import { otpProduct, otpService } from './otp';
 
 export interface LocalizedString {
@@ -798,6 +799,7 @@ export const COMPANY = {
         ],
       },
     },
+    ...platforms,
     otpService,
   ] as ServiceDefinition[],
 };

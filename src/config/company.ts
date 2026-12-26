@@ -1,3 +1,4 @@
+import { platforms } from './platforms';
 import { otpProduct, otpService } from './otp';
 
 export interface LocalizedString {
@@ -267,6 +268,7 @@ export const COMPANY = {
         ],
       },
     },
+    ...platforms,
     otpService,
   ] as ServiceDefinition[],
 };

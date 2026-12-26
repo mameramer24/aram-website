@@ -9,7 +9,7 @@ export const UI_TRANSLATIONS = {
   ar: {
     meta: {
       siteTitle: 'آرام — حلول تقنية تنظّم أعمالك وتقرّبك من عملائك',
-      siteDescription: 'الموقع الرسمي لشركة آرام (ARAM). حلول برمجية مبتكرة للحجز الآلي وتنظيم المواعيد، تكامل وأتمتة واتساب، وتصميم المنظومات المخصصة والذكاء الاصطناعي.',
+      siteDescription: 'خدمات آرام لنشر التطبيقات، ورموز التحقق ARAM OTP، وبطاقات ولاء، وتطبيق عقار، ومنصة CarGo، والحجز الطبي وأتمتة واتساب والذكاء الاصطناعي.',
       ogTitle: 'آرام | ARAM — حلول تقنية تنظّم أعمالك وتقرّبك من عملائك',
       ogDescription: 'منصات آرام للحجز الطبي وأتمتة التواصل وإرسال رموز التحقق عبر واتساب وSMS.',
     },
@@ -101,7 +101,7 @@ export const UI_TRANSLATIONS = {
   en: {
     meta: {
       siteTitle: 'ARAM — Technology that organizes your business and connects you with your customers',
-      siteDescription: 'Official website of ARAM Information Technology. Dedicated solutions for automated medical booking, WhatsApp API integration, and custom AI systems.',
+      siteDescription: 'Explore app publishing, ARAM OTP, Walaa loyalty cards, Aqar real estate, CarGo maintenance, clinic booking, WhatsApp and AI services.',
       ogTitle: 'ARAM | آرام — Technology that organizes your business and connects you with your customers',
       ogDescription: 'ARAM platforms for medical booking, business messaging, and verification codes over WhatsApp and SMS.',
     },

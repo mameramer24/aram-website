@@ -85,3 +85,12 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* Keep long localized service names within the available phone width. */
+#whatsapp-inquiry-form select {
+  padding-inline-end: 2.75rem;
+  text-overflow: ellipsis;
+}
+@media (max-width: 767px) {
+  #whatsapp-inquiry-form :is(input, textarea, select) { font-size: 1rem; }
+}

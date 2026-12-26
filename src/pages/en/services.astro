@@ -11,7 +11,7 @@ const t = UI_TRANSLATIONS[locale];
 <BaseLayout
   locale={locale}
   title="Services"
-  description="Explore ARAM Information Technology services: clinic booking systems, WhatsApp API messaging, OTP verification, AI-assisted marketing, and custom AI systems."
+  description={t.meta.siteDescription}
   currentPath="en/services"
 >
   <!-- Page Hero Header -->
@@ -24,7 +24,7 @@ const t = UI_TRANSLATIONS[locale];
         Services & Solutions
       </h1>
       <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-        Structured software systems engineered to help clinics, practices, and businesses streamline operations and engage clients reliably.
+        {t.meta.siteDescription}
       </p>
     </div>
   </section>

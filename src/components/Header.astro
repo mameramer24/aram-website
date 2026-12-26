@@ -55,14 +55,14 @@ const isContact = cleanPath.includes('contact');
           <span class="text-lg sm:text-2xl font-bold tracking-tight text-slate-900 group-hover:text-brand-600 transition-colors leading-tight">
             {locale === 'ar' ? 'آرام' : 'ARAM'}
           </span>
-          <span class="text-[10px] sm:text-[11px] font-medium text-slate-500 uppercase tracking-wider">
+          <span class="hidden sm:block text-[10px] sm:text-[11px] font-medium text-slate-500 uppercase tracking-wider">
             {locale === 'ar' ? 'لتقنيات المعلومات' : 'Information Technology'}
           </span>
         </div>
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'}>
+      <nav class="hidden lg:flex items-center gap-1 lg:gap-2" aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'}>
         <a
           href={homeHref}
           class:list={[
@@ -193,7 +193,7 @@ const isContact = cleanPath.includes('contact');
       </nav>
 
       <!-- Right Action Items (Language Switcher & Primary CTA) -->
-      <div class="hidden md:flex items-center gap-3">
+      <div class="hidden lg:flex items-center gap-3">
         <!-- Language Switcher Button -->
         <a
           href={switchLangHref}
@@ -216,11 +216,11 @@ const isContact = cleanPath.includes('contact');
       </div>
 
       <!-- Mobile Menu Button -->
-      <div class="flex items-center gap-2 md:hidden">
+      <div class="flex items-center gap-2 lg:hidden">
         <!-- Mobile Language Switcher -->
         <a
           href={switchLangHref}
-          class="px-2.5 py-1 text-xs font-semibold text-slate-700 border border-slate-200 rounded-md bg-slate-50"
+          class="inline-flex items-center min-h-11 px-2.5 py-1 text-xs font-semibold text-slate-700 border border-slate-200 rounded-md bg-slate-50"
           aria-label={locale === 'ar' ? 'التحويل إلى الإنكليزية' : 'Switch to Arabic'}
         >
           {t.nav.switchLang}
@@ -229,7 +229,7 @@ const isContact = cleanPath.includes('contact');
         <button
           id="mobile-menu-button"
           type="button"
-          class="p-2 text-slate-700 hover:text-brand-600 hover:bg-slate-100 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+          class="p-2.5 text-slate-700 hover:text-brand-600 hover:bg-slate-100 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
           aria-controls="mobile-menu"
           aria-expanded="false"
           aria-label={t.nav.menuToggle}
@@ -247,7 +247,7 @@ const isContact = cleanPath.includes('contact');
   </div>
 
   <!-- Mobile Dropdown Navigation -->
-  <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 bg-white px-4 pt-3 pb-6 shadow-xl">
+  <div id="mobile-menu" class="max-h-[calc(100dvh-5rem)] overflow-y-auto hidden lg:hidden border-b border-slate-200 bg-white px-4 pt-3 pb-6 shadow-xl">
     <div class="flex flex-col space-y-2">
       <a
         href={homeHref}
