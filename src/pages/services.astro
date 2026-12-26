@@ -57,7 +57,7 @@ const t = UI_TRANSLATIONS[locale];
                 {service.fullDesc[locale]}
               </p>
 
-              <!-- Target Audience -->
+              {service.id!=='app-publishing' && <>
               <div class="rounded-xl bg-slate-50 p-4 border border-slate-100 text-sm">
                 <span class="font-semibold text-slate-900 block mb-1">الجمهور والقطاعات المستهدفة:</span>
                 <span class="text-slate-600">{service.targetAudience[locale]}</span>
@@ -79,6 +79,7 @@ const t = UI_TRANSLATIONS[locale];
                   ))}
                 </div>
               </div>
+              </>}
             </div>
 
             <!-- Action & Pathway Box -->
@@ -105,8 +106,8 @@ const t = UI_TRANSLATIONS[locale];
                   </a>
                 )}
 
-                {service.id==='app-publishing' && <a class="block py-3 text-center font-bold rounded-xl bg-brand-700 text-white" href="/services/app-publishing/#requirements">متطلبات النشر ورفع الملفات</a>}
-                <a class="block py-3 text-center font-semibold text-brand-700 underline underline-offset-4" href={`/services/${service.id}/`}>تفاصيل الخدمة والأسئلة الشائعة</a>
+                {service.id==='app-publishing' && <a class="block py-3 text-center font-bold rounded-xl bg-brand-700 text-white" href="/services/app-publishing/#requirements">اطلب عرض سعر للنشر</a>}
+                <a class="block py-3 text-center font-semibold text-brand-700 underline underline-offset-4" href={`/services/${service.id}/`}>{service.id==='app-publishing'?'تفاصيل النشر ورفع الملفات':'تفاصيل الخدمة والأسئلة الشائعة'}</a>
                 <a
                   href={`/contact/?service=${service.id}`}
                   class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100/80 rounded-xl border border-brand-200 transition"

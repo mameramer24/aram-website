@@ -10,7 +10,8 @@ const { locale, service } = Astro.props;
 const ar = locale === 'ar';
 const base = ar ? '/' : '/en/';
 const path = base + 'services/' + service.id + '/';
-const [question,answer] = answers[service.id][locale];
+const publishing = service.id === 'app-publishing';
+const [question,answer] = answers[service.id]?.[locale] ?? [];
 const name = service.title[locale];
 const title = service.product && !name.includes(service.product) ? service.product + ' — ' + name : name;
 const schema = {
@@ -36,14 +37,16 @@ const schema = {
       </div>
     </div>
     <div class="measure body-copy">
+      {!publishing && <>
       <h2>{question}</h2>
       <p>{answer}</p>
       <h2>{ar?'لمن تناسب هذه الخدمة؟':'Who is this for?'}</h2>
       <p>{service.targetAudience[locale]}</p>
       <h2>{ar?'ما الذي تشمله الخدمة؟':'What does the service include?'}</h2>
       <ul>{service.keyPoints[locale].map(point=><li>{point}</li>)}</ul>
+      </>}
       <div class="contact-links">
-        {service.id==='app-publishing' && <a href="#requirements">{ar?'متطلبات النشر ورفع الملفات':'Requirements and file upload'}</a>}
+        {service.id==='app-publishing' && <a href="#requirements">{ar?'اطلب عرض سعر':'Get a quote'}</a>}
         <a href={base+'contact/?service='+service.id+'#whatsapp-inquiry-form'}>{ar?'استفسر عن الخدمة':'Ask about this service'}</a>
         {service.productUrl && <a href={service.productUrl}>{service.ctaText[locale]} ↗</a>}
       </div>
@@ -59,6 +62,8 @@ const schema = {
   h1,h2{font-weight:700;line-height:1.4;margin-bottom:14px}
   h1{font-size:clamp(30px,4vw,52px);color:white}
   h2{font-size:clamp(22px,2.5vw,29px);margin-top:32px;color:#071822}
+  .body-copy:has(.contact-links:only-child){padding:0 0 20px}
+  .body-copy:has(.contact-links:only-child) .contact-links{margin-top:20px}
   .body-copy{padding:8px 0 64px;color:#35495b}
   ul{list-style:disc;padding-inline-start:22px}
   li::marker{color:#08737a}

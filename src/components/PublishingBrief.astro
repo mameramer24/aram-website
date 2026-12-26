@@ -9,7 +9,7 @@ const quote = [
   ['type',t('النوع','App type'),[t('تطبيق','App'),t('لعبة','Game')]],
   ['store',t('منصات النشر','Publishing platforms'),['Google Play','Apple App Store',t('المتجران معاً','Both stores')]],
   ['release',t('الخدمة المطلوبة','Release request'),[t('نشر أول مرة','First release'),t('تحديث','Update'),t('إعادة تقديم بعد الرفض','Resubmission after rejection'),t('نقل فقط','Transfer only')]],
-  ['account',t('حساب النشر','Publishing account'),[t('حسابي الشخصي','My personal account'),t('حساب مؤسستي','My organization’s account'),t('أطلب تقييم النشر بحساب آرام','Check eligibility for ARAM’s account'),t('ليس لدي حساب بعد','No account yet')]],
+  ['account',t('حساب النشر','Publishing account'),[t('ما عندي حساب، أريد النشر بحساب آرام','No account — publish through ARAM'),t('أريد النشر بحساب آرام','Publish through ARAM'),t('حسابي الشخصي','My personal account'),t('حساب مؤسستي','My organization’s account')]],
   ['pricing',t('كيف يحقق المشروع إيرادات؟','How is it monetized?'),[t('مجاني بلا إيرادات','Free without revenue'),t('إعلانات','Ads'),t('تنزيل مدفوع','Paid download'),t('مشتريات أو اشتراكات','Purchases or subscriptions'),t('أكثر من طريقة أو غير ذلك','Mixed or other')]],
   ['build',t('حالة ملف التطبيق أو اللعبة','App file status'),[t('جاهز للتقديم','Ready for submission'),t('يحتاج إلى تجهيز','Needs preparation'),t('مرفوع في حساب المتجر','Already in the store console')]],
 ] as const;
@@ -34,8 +34,10 @@ const listing = [
 <section id="requirements" aria-labelledby="brief-title">
   <div class="wrap layout">
     <aside>
-      <h2 id="brief-title">{t('متطلبات النشر','Publishing requirements')}</h2>
-      <p>{t('ابدأ بالمعلومات الأساسية لطلب عرض سعر. أو أكمل بيانات المتجر وارفع ملفاتك للمراجعة.','Start with the basics for a quote. Or complete the listing and upload your builds for review.')}</p>
+      <h2 id="brief-title">{t('كم تكلّف خدمة النشر؟','How much does publishing cost?')}</h2>
+      <p>{t('اختَر المتجر وحالة النسخة، وراسلنا على واتساب حتى نحدّد لك التكلفة. تقدر تطلب السعر بدون رفع ملفات.','Choose your stores and build status, then request a quote on WhatsApp. You can get a price without uploading files.')}</p>
+      <details>
+      <summary>{t('تفاصيل الاتفاق وتجهيز الملفات','Agreement and file requirements')}</summary>
       <h3>{t('قبل دفع الأتعاب','Before paying')}</h3>
       <p>{t('جهّز إثبات الملكية أو تفويض النشر وتراخيص الصور والموسيقى والعلامات التجارية. حدّد بالعقد أتعاب آرام ورسوم المتاجر كلّاً على حدة، ومستلم الإيرادات وعدد محاولات التقديم والتحديثات وشروط الاسترداد والنقل.','Prepare proof of ownership or publishing authorization and licenses for images, music and trademarks. Agree in writing on ARAM’s fee, separate store fees, revenue recipient, submission attempts, updates, refunds and transfer terms.')}</p>
       <h3>{t('هل يمكن نقل الملكية؟','Can ownership transfer?')}</h3>
@@ -46,6 +48,7 @@ const listing = [
         <a href="https://developer.apple.com/app-store/review/guidelines/">{t('إرشادات آبل','Apple review guidelines')}</a>
         <a href="https://support.google.com/googleplay/android-developer/answer/9859455">{t('مراجعة جوجل بلاي','Google Play review')}</a>
       </nav>
+      </details>
     </aside>
     <form id="publishing" method="post" novalidate data-api={api} autocomplete="off">
       <noscript>{t('فعّل جافاسكربت لتجهيز الطلب أو استخدم رابط الاستفسار أعلاه.','Enable JavaScript or use the inquiry link above.')}</noscript>

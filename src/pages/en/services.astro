@@ -57,7 +57,7 @@ const t = UI_TRANSLATIONS[locale];
                 {service.fullDesc[locale]}
               </p>
 
-              <!-- Target Audience -->
+              {service.id!=='app-publishing' && <>
               <div class="rounded-xl bg-slate-50 p-4 border border-slate-100 text-sm">
                 <span class="font-semibold text-slate-900 block mb-1">Target Audience & Sectors:</span>
                 <span class="text-slate-600">{service.targetAudience[locale]}</span>
@@ -79,6 +79,7 @@ const t = UI_TRANSLATIONS[locale];
                   ))}
                 </div>
               </div>
+              </>}
             </div>
 
             <!-- Action & Pathway Box -->
@@ -105,7 +106,7 @@ const t = UI_TRANSLATIONS[locale];
                   </a>
                 )}
 
-                {service.id==='app-publishing' && <a class="block py-3 text-center font-bold rounded-xl bg-brand-700 text-white" href="/en/services/app-publishing/#requirements">Requirements and file upload</a>}
+                {service.id==='app-publishing' && <a class="block py-3 text-center font-bold rounded-xl bg-brand-700 text-white" href="/en/services/app-publishing/#requirements">Get a publishing quote</a>}
                 <a class="block py-3 text-center font-semibold text-brand-700 underline underline-offset-4" href={`/en/services/${service.id}/`}>View service details</a>
                 <a
                   href={`/en/contact/?service=${service.id}`}
