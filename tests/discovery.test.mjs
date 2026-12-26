@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const read = path => readFileSync('dist/' + path, 'utf8');
 const site = 'https://aram.lat/';
 const pages = [...read('sitemap-0.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-const ids = ['booking-systems','whatsapp-integration','ai-marketing','custom-ai-systems','app-publishing','walaa','aqar','cargo','otp-verification'];
+const ids = ['booking-systems','whatsapp-integration','ai-marketing','custom-ai-systems','app-publishing','walaa','aqar','cargo','otp-verification','meta-account-security'];
 const routes = ['', 'about/','contact/','privacy/','terms/','services/', ...ids.map(id=>'services/'+id+'/')];
 
 test('sitemap lists only public pages with working translations', () => {
@@ -27,6 +27,10 @@ test('sitemap lists only public pages with working translations', () => {
     assert.ok(html.includes(site+'images/aram-share-square.jpg'));
     titles.add(html.match(/<title>(.*?)<\/title>/)[1]);
     const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].map(m=>JSON.parse(m[1]));
+    if(path===''||path==='en/'){
+      const catalog=schemas.find(s=>s['@type']==='Organization').hasOfferCatalog;
+      assert.deepEqual(catalog.itemListElement.map(o=>o.url).sort(),ids.map(id=>site+path+'services/'+id+'/').sort());
+    }
     const service = path.match(/services\/(.+)\//);
     if (service) {
       const entry = schemas.find(s=>s['@type']==='Service');

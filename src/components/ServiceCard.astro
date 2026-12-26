@@ -22,7 +22,7 @@ const contactServiceUrl = isRtl
     <!-- Index Marker & Product association -->
     <div class="flex items-center justify-between gap-3 mb-4">
       <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-bold">
-        0{index + 1}
+        {String(index + 1).padStart(2,'0')}
       </span>
       {service.product && (
         <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-700 border border-brand-100">
@@ -33,7 +33,7 @@ const contactServiceUrl = isRtl
 
     <!-- Service Title -->
     <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
-      {service.title[locale]}
+      <a class="hover:underline underline-offset-4" href={(isRtl?'/':'/en/')+'services/'+service.id+'/'}>{service.title[locale]}</a>
     </h3>
 
     <!-- Description -->

@@ -9,7 +9,7 @@ export const UI_TRANSLATIONS = {
   ar: {
     meta: {
       siteTitle: 'آرام لتكنولوجيا المعلومات | تطبيقات وحلول أعمال في العراق',
-      siteDescription: 'خدمات آرام لنشر التطبيقات، ورموز التحقق ARAM OTP، وبطاقات ولاء، وتطبيق عقار، ومنصة CarGo، والحجز الطبي وأتمتة واتساب والذكاء الاصطناعي.',
+      siteDescription: 'خدمات آرام لنشر التطبيقات وتأمين فيسبوك وإنستغرام، ورموز التحقق ARAM OTP، وبطاقات ولاء، وتطبيق عقار، ومنصة CarGo، والحجز الطبي وأتمتة واتساب والذكاء الاصطناعي.',
       ogTitle: 'آرام لتكنولوجيا المعلومات',
       ogDescription: 'شركة عراقية تطوّر تطبيقات ومنصات لإدارة الأعمال والتواصل مع العملاء وأتمتة الخدمات.',
     },
@@ -101,7 +101,7 @@ export const UI_TRANSLATIONS = {
   en: {
     meta: {
       siteTitle: 'ARAM Information Technology | Business Software in Iraq',
-      siteDescription: 'Explore app publishing, ARAM OTP, Walaa loyalty cards, Aqar real estate, CarGo maintenance, clinic booking, WhatsApp and AI services.',
+      siteDescription: 'Explore Facebook and Instagram security, app publishing, ARAM OTP, Walaa loyalty cards, Aqar real estate, CarGo maintenance, clinic booking, WhatsApp and AI services.',
       ogTitle: 'ARAM Information Technology',
       ogDescription: 'An Iraqi software company building apps and platforms for business operations, customer messaging and automation.',
     },

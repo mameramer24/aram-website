@@ -15,8 +15,10 @@ const quote = [
   ['build',t('حالة ملف التطبيق أو اللعبة','App file status'),[t('جاهز للتقديم','Ready for submission'),t('يحتاج إلى تجهيز','Needs preparation'),t('مرفوع في حساب المتجر','Already in the store console')]],
 ] as const;
 const listing = [
-  ['owner',t('المالك أو الجهة المفوّضة','Owner or authorized representative')],
-  ['email',t('البريد الإلكتروني للدعم','Support email'),'email'],
+  ['owner',t('اسم صاحب الطلب','Applicant name')],
+  ['email',t('بريد صاحب الطلب','Applicant email'),'email'],
+  ['rightsHolder',t('المالك أو الجهة المفوّضة','Owner or authorized representative')],
+  ['supportEmail',t('بريد دعم التطبيق (اختياري)','App support email (optional)'),'email'],
   ['category',t('الفئة','Category')],
   ['markets',t('الدول واللغات','Countries and languages')],
   ['privacy',t('رابط سياسة الخصوصية','Privacy policy URL'),'url'],
@@ -83,14 +85,14 @@ const listing = [
             <span>{label}</span>
             {type==='select' ? <select name={name}><option value="">{t('اختر','Select')}</option>{yesNo.map(o=><option>{o}</option>)}</select>
             : type==='textarea' ? <textarea name={name} dir="auto" rows={name==='full'?5:3} />
-            : <input type={type||'text'} name={name} dir={type?'ltr':'auto'} placeholder={type==='url'?'https://':''}/>}
+            : <input type={type||'text'} name={name} maxlength={name==='owner'?120:type==='email'?254:undefined} dir={type?'ltr':'auto'} placeholder={type==='url'?'https://':''}/>}
           </label>)}
         </div>
-        <p>{t('لرفع الملفات، أدخل اسم المالك وبريد الدعم. يمكنك استكمال بقية التفاصيل مع الفريق.','Enter the owner and support email to upload. Other listing details can be completed later.')}</p>
+        <p>{t('لرفع الملفات، أدخل اسم صاحب الطلب وبريده الإلكتروني. يمكنك استكمال بقية التفاصيل مع الفريق.','Enter the applicant’s name and email to upload. Other listing details can be completed later.')}</p>
       </details>
       <div class="buttons">
         <button type="button" class="action" id="open-upload">{t('رفع ملفات النشر','Upload builds')} ↑</button>
-        <button type="button" id="save-brief">{t('تنزيل التفاصيل','Download brief')}</button>
+        <button type="button" id="save-brief">{t('تنزيل التفاصيل MD','Download brief (.md)')}</button>
         <button type="reset">{t('تجاهل التغييرات','Discard changes')}</button>
       </div>
       <dialog aria-labelledby="upload-title">

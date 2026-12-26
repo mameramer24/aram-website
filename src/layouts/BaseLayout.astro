@@ -70,6 +70,17 @@ const organizationSchema = {
     ...(COMPANY.contact.email ? { email: COMPANY.contact.email } : {}),
   },
   ...(COMPANY.contact.email ? { email: COMPANY.contact.email } : {}),
+  ...(isHome && { hasOfferCatalog: {
+    '@type':'OfferCatalog',
+    name: isRtl ? 'خدمات آرام' : 'ARAM services',
+    itemListElement: COMPANY.services.map(service=>{
+      const url = COMPANY.domain + (isRtl ? '/' : '/en/') + 'services/' + service.id + '/';
+      return { '@type':'Offer', url, itemOffered:{
+        '@type':'Service', '@id':url+'#service', name:service.title[locale], url,
+        description:service.shortDesc[locale]
+      }};
+    })
+  }}),
   owns: Object.values(COMPANY.products).map((product) => ({
     '@type': 'Product',
     name: product.name,

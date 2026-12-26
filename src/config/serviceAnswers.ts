@@ -14,6 +14,10 @@ export const answers: Record<string, Record<Locale, Answer>> = {
     ar: ['كيف أضيف رمز تحقق إلى تطبيقي عبر واتساب أو SMS؟', 'اربط تطبيقك بواجهة ARAM OTP لإرسال رمز لمرة واحدة ومتابعة التسليم والتحقق. اذكر القنوات المطلوبة وحجم الإرسال المتوقع، واحتفظ بمفاتيح الربط ورموز المستخدمين سرية.'],
     en: ['How can I add WhatsApp or SMS verification to my app?', 'Connect to the ARAM OTP API to send one-time codes and track delivery and verification. Tell us your preferred channels and expected volume. Keep API keys and user codes private.'],
   },
+  'meta-account-security': {
+    ar: ['هل أقدر أجمع صفحاتي وحساباتي الإعلانية في حافظة أعمال واحدة؟', 'نراجع ملكية كل صفحة وحساب أولاً. إذا كان الأصل مرتبطاً بحافظة أخرى، نساعدك في طلب الوصول من مالكه أو تنظيم المشاركة حسب ما تسمح به Meta. لا ترسل كلمة المرور أو رموز التحقق.'],
+    en: ['Can I bring my Pages and ad accounts into one business portfolio?', 'We check ownership first. If an asset belongs to another portfolio, we help request access from its owner or set up sharing where Meta permits. Never send passwords or verification codes.'],
+  },
   walaa: {
     ar: ['كيف أقدّم بطاقة ولاء رقمية لعملاء متجري؟', 'تدير بطاقات العملاء من منصة ولاء Walaa، ويفتح العميل بطاقته ويتابع مكافآته في التطبيق. اشرح لنا طريقة احتساب المكافآت في متجرك لنناقش الإعداد المناسب.'],
     en: ['How can I offer digital loyalty cards in my shop?', 'Manage cards in the Walaa platform while customers view their cards and rewards in the app. Describe how your shop awards rewards so we can discuss the setup.'],

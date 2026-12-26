@@ -49,4 +49,23 @@ export const platforms: ServiceDefinition[] = [
     ctaText: { ar: 'استفسر عن CarGo', en: 'Ask about CarGo' },
     inquiryText: { ar: 'خدمات CarGo', en: 'CarGo services' },
   },
+  {
+    id: 'meta-account-security',
+    title: { ar: 'تأمين فيسبوك وإنستغرام وتنظيم حافظات أعمال Meta', en: 'Facebook and Instagram security and Meta business portfolios' },
+    shortDesc: {
+      ar: 'نساعدك على تأمين حسابات فيسبوك وإنستغرام وتنظيم الصفحات والحسابات الإعلانية وصلاحيات الفريق في حافظة أعمال Meta.',
+      en: 'Secure Facebook and Instagram accounts and organize Pages, ad accounts and team access in a Meta business portfolio.',
+    },
+    fullDesc: {
+      ar: 'نراجع معك إعدادات الأمان وطرق استرداد الحساب، ونساعدك على تفعيل المصادقة الثنائية. ننظّم صفحات فيسبوك وحسابات إنستغرام والحسابات الإعلانية في Meta Business Suite، ونحدّد وصول الموظفين والشركاء حسب مهامهم.',
+      en: 'We review account security and recovery options with you, help set up two-factor authentication and organize Facebook Pages, Instagram profiles and ad accounts in Meta Business Suite. Each employee or partner gets access based on their role.',
+    },
+    targetAudience: { ar: 'أصحاب المشاريع والمتاجر وفرق التسويق التي تدير عدة صفحات أو حسابات إعلانية.', en: 'Business owners, shops and marketing teams managing multiple Pages or ad accounts.' },
+    keyPoints: {
+      ar: ['مراجعة الأجهزة المتصلة ووسائل الاسترداد', 'إعداد حافظة أعمال أو تنظيم الحافظات القائمة', 'ربط الأصول المتاحة ومراجعة صلاحيات الأشخاص والشركاء'],
+      en: ['Review signed-in devices and recovery methods', 'Set up or organize business portfolios', 'Connect eligible assets and review people and partner permissions'],
+    },
+    ctaText: { ar: 'اطلب مراجعة حساباتك', en: 'Request an account review' },
+    inquiryText: { ar: 'أرغب في تأمين حسابات فيسبوك وإنستغرام وتنظيم حافظة أعمال Meta', en: 'I need help securing Facebook and Instagram and organizing a Meta business portfolio' },
+  },
 ];

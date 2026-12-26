@@ -38,8 +38,10 @@ function setup(form: HTMLFormElement) {
   };
   form.querySelector('#save-brief')!.addEventListener('click',()=>{
     const link=document.createElement('a');
-    link.href=URL.createObjectURL(new Blob(['\uFEFF',summary(quote),'\n',summary(details)],{type:'text/plain;charset=utf-8'}));
-    link.download='ARAM-publishing.txt';
+    const block=(el:Element)=>summary(el).split('\n').map(line=>'    '+line).join('\n');
+    const md=['# '+t('طلب نشر لدى آرام','ARAM publishing request'),block(quote),'## '+t('بيانات المتجر','Store listing'),block(details)].join('\n\n');
+    link.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));
+    link.download='ARAM-publishing.md';
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),10000);
   });
@@ -48,7 +50,7 @@ function setup(form: HTMLFormElement) {
     if(!controls(quote).every(el=>el.reportValidity())) return;
     details.open=true;
     input('email').required=true;
-    input('owner').setCustomValidity(input('owner').value.trim()?'':t('أدخل اسم المالك','Enter the owner'));
+    input('owner').setCustomValidity(input('owner').value.trim()?'':t('أدخل اسم صاحب الطلب','Enter the applicant’s name'));
     if(!controls(details).every(el=>el.reportValidity())) return;
     pickers.forEach((el,i)=>{
       el.disabled=input('store').value!=='3' && input('store').value!==String(i+1);
@@ -84,7 +86,7 @@ function setup(form: HTMLFormElement) {
     status.textContent=t('جارٍ تجهيز الرفع…','Preparing upload…');
     try {
       const {token,chunk}=await send('/start',JSON.stringify({
-        name,email:input('email').value.trim(),store:input('store').value,consent:true,
+        name,owner:input('owner').value.trim(),email:input('email').value.trim(),store:input('store').value,consent:true,
         brief:summary(quote)+'\n'+summary(details),
         files:files.map(({ext,file})=>({ext,size:file.size}))
       }));
