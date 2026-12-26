@@ -1,3 +1,4 @@
+import { publishingLabel } from '@/config/platforms';
 import { COMPANY } from '@/config/company';
 import { UI_TRANSLATIONS } from '@/config/i18n';
 
@@ -8,6 +9,7 @@ export function GET() {
     const base = COMPANY.domain + (ar ? '/' : '/en/');
     lines.push('', '> ' + UI_TRANSLATIONS[locale].meta.ogDescription, '', ar ? '## خدمات آرام' : '## ARAM services', '');
     for (const service of COMPANY.services) {
+      if (service.id === 'app-publishing') lines.push(`- [${publishingLabel[locale]}](${base}services/app-publishing/#requirements)`);
       const label = [service.product, service.title[locale]].filter(Boolean).join(' — ');
       lines.push(`- [${label}](${base}services/${service.id}/) — ${service.shortDesc[locale]}`);
     }

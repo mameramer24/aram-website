@@ -1,4 +1,5 @@
 ---
+import { publishingLabel } from '@/config/platforms';
 import PublishingBrief from './PublishingBrief.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { COMPANY, type ServiceDefinition } from '@/config/company';
@@ -13,7 +14,7 @@ const path = base + 'services/' + service.id + '/';
 const publishing = service.id === 'app-publishing';
 const [question,answer] = answers[service.id]?.[locale] ?? [];
 const name = service.title[locale];
-const title = service.product && !name.includes(service.product) ? service.product + ' — ' + name : name;
+const title = publishing ? (ar ? 'رفع تطبيقات وألعاب الآيفون والأندرويد' : 'iPhone and Android app and game publishing') : service.product && !name.includes(service.product) ? service.product + ' — ' + name : name;
 const schema = {
   '@context':'https://schema.org',
   '@type':'Service',
@@ -21,6 +22,9 @@ const schema = {
   url: COMPANY.domain + path,
   name: title,
   serviceType: name,
+  ...(publishing && { alternateName: publishingLabel[locale], potentialAction: {
+    '@type':'ApplyAction', name:publishingLabel[locale], target:COMPANY.domain+path+'#requirements'
+  }}),
   description: service.fullDesc[locale],
   provider: { '@id': COMPANY.domain + '/#organization' },
 };
@@ -46,7 +50,7 @@ const schema = {
       <ul>{service.keyPoints[locale].map(point=><li>{point}</li>)}</ul>
       </>}
       <div class="contact-links">
-        {service.id==='app-publishing' && <a href="#requirements">{ar?'اطلب عرض سعر':'Get a quote'}</a>}
+        {service.id==='app-publishing' && <a href="#requirements">{publishingLabel[locale]}</a>}
         <a href={base+'contact/?service='+service.id+'#whatsapp-inquiry-form'}>{ar?'استفسر عن الخدمة':'Ask about this service'}</a>
         {service.productUrl && <a href={service.productUrl}>{service.ctaText[locale]} ↗</a>}
       </div>

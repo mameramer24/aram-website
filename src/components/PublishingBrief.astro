@@ -1,4 +1,5 @@
 ---
+import { publishingLabel } from '@/config/platforms';
 import type { Locale } from '@/config/i18n';
 const api = import.meta.env.PUBLIC_UPLOAD_API || 'https://aram-publishing.mameramer24.workers.dev';
 interface Props { locale: Locale }
@@ -53,8 +54,8 @@ const listing = [
     <form id="publishing" method="post" novalidate data-api={api} autocomplete="off">
       <noscript>{t('فعّل جافاسكربت لتجهيز الطلب أو استخدم رابط الاستفسار أعلاه.','Enable JavaScript or use the inquiry link above.')}</noscript>
       <fieldset disabled>
-        <legend>{t('طلب عرض سعر','Request a quote')}</legend>
-        <p>{t('أدخل البيانات الأساسية ثم اختر الصلاحيات إن احتجتها. يفتح واتساب بهذه الإجابات فقط لتراجعها قبل الإرسال.','Fill in the basics, then choose any access you need. Only these answers open in WhatsApp for review before sending.')}</p>
+        <legend>{publishingLabel[Astro.props.locale]}</legend>
+        <p>{t('اختر App Store للآيفون أو Google Play للأندرويد أو المتجرين معاً. لطلب السعر استخدم واتساب، ولتسليم ملفات IPA أو AAB اختر «رفع ملفات النشر» أسفل الاستمارة.','Choose the App Store for iPhone, Google Play for Android or both. Request a quote via WhatsApp or use Upload builds below to submit your IPA or AAB files.')}</p>
         <div class="grid-fields">
           {quote.map(([name,label,options])=><label>
             <span>{label}</span>
@@ -123,6 +124,7 @@ const listing = [
   .action:hover {background:#064c51}
   section {scroll-margin-top:84px}
   section {background:#edf4f4;color:#102932;padding:clamp(36px,6vw,94px) 0;line-height:1.65}
+  legend {max-width:100%;overflow-wrap:anywhere}
   .layout {display:grid;grid-template-columns:1fr 2fr;align-items:start;gap:5%}
   h2,legend {font-size:clamp(24px,2.5vw,34px);line-height:1.35;font-weight:700}
   h3,summary {font-size:20px;font-weight:700;margin-top:24px}
@@ -152,6 +154,6 @@ const listing = [
   [hidden] {display:none!important}
   [role=status] {font-weight:600;overflow-wrap:anywhere}
   button:disabled {opacity:.6;cursor:wait}
-  @media(max-width:960px){.layout{display:flex;flex-direction:column;gap:30px}form{width:100%}}
+  @media(max-width:960px){.layout{display:flex;flex-direction:column;gap:30px}form{width:100%;order:-1}}
   @media(max-width:620px){.grid-fields{grid-template-columns:100%}.action{width:100%;padding-inline:10px}.buttons{justify-content:space-between}}
 </style>

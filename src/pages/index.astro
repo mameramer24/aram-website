@@ -1,4 +1,5 @@
 ---
+import { publishingLabel } from '@/config/platforms';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProductCard from '@/components/ProductCard.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
@@ -37,7 +38,11 @@ const t = UI_TRANSLATIONS[locale];
           </p>
 
           <!-- CTAs -->
-          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full">
+          <div class="pt-2 flex flex-wrap flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full">
+            <a href="/services/app-publishing/#requirements" class="inline-flex w-full sm:w-fit max-w-full items-center justify-center gap-2 rounded-xl bg-brand-700 hover:bg-brand-800 px-5 py-3.5 text-center font-semibold text-white">
+              <svg aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+              {publishingLabel[locale]}
+            </a>
             <a
               href="#inquiry"
               class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-semibold text-white bg-brand-500 hover:bg-brand-600 rounded-xl shadow-md hover:shadow-lg transition-all focus-visible:ring-2 focus-visible:ring-brand-500"

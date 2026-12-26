@@ -1,10 +1,15 @@
 import type { ServiceDefinition } from './company';
 
+export const publishingLabel = {
+  ar: 'طلب رفع تطبيق للايفون والاندرويد',
+  en: 'Request iPhone and Android app publishing',
+};
+
 export const platforms: ServiceDefinition[] = [
   {
     id: 'app-publishing',
     title: { ar: 'نشر التطبيقات والألعاب', en: 'App and game publishing' },
-    shortDesc: { ar: 'خدمة نشر التطبيقات والألعاب على Google Play وApp Store، من تجهيز صفحة المتجر إلى متابعة المراجعة.', en: 'App and game publishing on Google Play and the App Store, from listing preparation to review follow-up.' },
+    shortDesc: { ar: 'قدّم طلب رفع تطبيق أو لعبة للآيفون والأندرويد على App Store وGoogle Play. اختر المتجر وارفع ملفات IPA وAAB أو اطلب عرض سعر من آرام.', en: 'Request iPhone and Android app or game publishing on the App Store and Google Play. Upload IPA and AAB files or ask ARAM for a quote.' },
     fullDesc: {
       ar: 'نتولّى تجهيز صفحة تطبيقك أو لعبتك ورفع النسخة ومتابعة المراجعة على Google Play وApp Store مقابل أجر نتفق عليه مسبقاً. ويمكن النشر عبر حسابات آرام للمشاريع المؤهلة حسب سياسة المتجر.',
       en: 'We prepare your listing, upload your app or game and follow up on the Google Play or App Store review for an agreed fee. Eligible projects can be published through ARAM’s accounts under each store’s rules.',
