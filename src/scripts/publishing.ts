@@ -43,7 +43,7 @@ function setup(form: HTMLFormElement) {
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),10000);
   });
-  const api=form.dataset.api;
+  const api=form.dataset.api || 'https://aram-publishing.mameramer24.workers.dev';
   form.querySelector('#open-upload')!.addEventListener('click',()=>{
     if(!controls(quote).every(el=>el.reportValidity())) return;
     details.open=true;
@@ -58,8 +58,8 @@ function setup(form: HTMLFormElement) {
     input('consent').checked=false;
     progress.hidden=follow.hidden=true;
     upload.hidden=false;
-    upload.disabled=!api;
-    status.textContent=api?'':t('الرفع غير مفعّل حالياً. تواصل معنا لطلب عرض سعر.','Uploads are currently unavailable. Contact us for a quote.');
+    upload.disabled=false;
+    status.textContent='';
     dialog.showModal();
   });
   let busy=false;
@@ -71,7 +71,7 @@ function setup(form: HTMLFormElement) {
     return response.json();
   }
   upload.onclick=async()=>{
-    if(!api||busy||!controls(dialog).every(el=>el.reportValidity()))return;
+    if(busy||!controls(dialog).every(el=>el.reportValidity()))return;
     const files=pickers.filter(el=>!el.disabled).map(el=>({ext:el.name,file:el.files![0]}));
     if(files.some(({ext,file})=>!file.name.toLowerCase().endsWith('.'+ext)||file.size<22||file.size>2147483648)){
       status.textContent=t('تحقق من نوع الملف وحجمه.','Check file type and size.');return;
