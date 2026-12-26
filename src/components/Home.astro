@@ -1,0 +1,162 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import WhatsAppInquiryForm from './WhatsAppInquiryForm.astro';
+import { COMPANY } from '@/config/company';
+import { UI_TRANSLATIONS, type Locale } from '@/config/i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ar = locale === 'ar';
+const base = ar ? '/' : '/en/';
+const services = base + 'services/';
+const featured = [
+  ['app-publishing',ar?'نشر التطبيقات':'App publishing',ar?'على App Store وGoogle Play بحسابات آرام.':'App Store and Google Play via ARAM accounts.'],
+  ['otp-verification','ARAM OTP',ar?'رموز تحقق عبر واتساب والرسائل النصية.':'Verification codes via WhatsApp and SMS.'],
+  ['walaa',ar?'ولاء | Walaa':'Walaa',ar?'منصة وتطبيق لبطاقات الولاء والمكافآت.':'Digital loyalty cards and rewards for shoppers.'],
+  ['aqar',ar?'عقار من آرام':'Aqar by ARAM',ar?'تطبيق يسهّل بيع العقارات وشراءها.':'An app for buying and selling property.'],
+  ['cargo','CarGo',ar?'خدمات السيارات ومتابعة الصيانة.':'Vehicle services and maintenance tracking.'],
+];
+const more = COMPANY.services.filter(s=>!featured.some(([id])=>id===s.id));
+---
+<BaseLayout locale={locale} currentPath={ar?'':'en'} description={UI_TRANSLATIONS[locale].meta.siteDescription}>
+  <div class="night">
+    <section class="hero wrap">
+      <div class="copy">
+        <div class="eyebrow">{ar?'آرام لتكنولوجيا المعلومات':'ARAM Information Technology'}</div>
+        <h1>{ar?'حلول رقمية':'Digital tools'}<br/><span>{ar?'تنمّي أعمالك':'for growth'}</span></h1>
+        <p>{ar?'شركة عراقية تطوّر تطبيقات ومنصات تساعدك على إدارة أعمالك، والتواصل مع عملائك، وإطلاق خدماتك الرقمية.':'We’re an Iraqi technology company building apps and platforms to help you run your business, reach customers and launch digital services.'}</p>
+        <div class="choices">
+          <a href="#products" class="action">{ar?'استكشف خدماتنا':'Explore services'}
+            <svg aria-hidden="true" class="forward" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a href={base+'about/'} class="action ghost">{ar?'عن آرام':'About ARAM'}</a>
+        </div>
+      </div>
+      <picture class="scene">
+        <source media="(max-width: 540px)" srcset="/images/aram-mobile.webp"/>
+        <img width="1536" height="1024" src="/images/aram-night.webp" srcset="/images/aram-mobile.webp 900w, /images/aram-night.webp 1536w" sizes="(max-width: 740px) min(131vw, 680px), min(75vw, 1071px)" alt="" fetchpriority="high" />
+      </picture>
+    </section>
+    <section class="wrap catalog" id="products">
+      <div class="section-head">
+        <h2>{ar?'منتجاتنا وخدماتنا':'Products and services'}</h2>
+        <a href={services}>{ar?'كل الخدمات':'All services'}
+          <svg aria-hidden="true" class="forward" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="tiles">
+        {featured.map(([id,name,desc])=>(
+          <a href={services+'#'+id} class="tile" data-id={id}>
+            <svg aria-hidden="true" class="forward" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+            <div class="visual"></div>
+            <h3><bdi>{name}</bdi></h3>
+            <p>{desc}</p>
+          </a>
+        ))}
+      </div>
+      <div class="other">
+        {more.map(s=>(
+          <a href={services+'#'+s.id}>
+            <div>{s.product && <bdi>{s.product}</bdi>}{s.title[locale]}</div>
+            <svg aria-hidden="true" class="forward" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+  <section id="inquiry" class="py-16 bg-slate-50">
+    <div class="wrap inquiry">
+      <div>
+        <h2>{ar?'ما الذي يحتاجه مشروعك؟':'What does your project need?'}</h2>
+        <p>{ar?'اختر الخدمة واكتب تفاصيل طلبك، ثم راجع الرسالة في واتساب قبل إرسالها لفريق آرام.':'Select a service and tell us about your project. Review your message in WhatsApp before sending it to ARAM.'}</p>
+      </div>
+      <WhatsAppInquiryForm locale={locale}/>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .night { background:var(--night); color:#f6faff; overflow:hidden }
+  .hero { position:relative; display:flex;align-items:center;min-height:clamp(540px,43vw,680px);padding-block:60px }
+  .copy {position:relative;z-index:1;width:46%}
+  .scene {display:block;position:absolute;width:85%;inset-inline-start:29%;pointer-events:none;mask-image:linear-gradient(transparent,#000 15%,#000 76%,transparent 99%)}
+  .scene img {width:100%;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 70%,transparent 98%)}
+  :global([dir=ltr]) .scene img {mask-image:linear-gradient(90deg,transparent,#000 30%,#000 88%,transparent)}
+  .eyebrow,.section-head a,.other a {display:flex;align-items:center;gap:12px}
+  .eyebrow {color:var(--aqua);font-weight:500;font-size:17px}
+  .eyebrow:before {content:'';width:36px;height:2px;background:currentColor}
+  h1 {font-weight:700;font-size:clamp(56px,5.85vw,92px);line-height:1.18;margin:18px 0 20px}
+  h1 span,.section-head a {color:var(--aqua)}
+  :global([lang=en]) h1 {letter-spacing:-.05em;line-height:1.1}
+  p {font-size:clamp(17px,1.4vw,21px);line-height:1.85;max-width:27em}
+  .night p {color:#bbc8d2}
+  .choices {display:flex;gap:14px;margin-top:32px}
+  .ghost {background:#ffffff04;color:white;border:1px solid #ffffff4d;min-width:128px}
+  .ghost:hover {background:#ffffff14}
+  svg {flex:none;width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .catalog {position:relative;padding-block:32px 80px}
+  .section-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+  h2 {font-size:clamp(30px,2.65vw,44px);font-weight:700;line-height:1.35}
+  .section-head a {min-height:44px;font-weight:500}
+  .tiles,.other {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+  .tile {--tint:#1788ff;position:relative;padding:20px 22px 26px;border-radius:20px;border:1px solid #ffffff20;
+    background:radial-gradient(ellipse at 50% 10%,color-mix(in srgb,var(--tint) 13%,transparent),transparent 68%),#0a131d;
+    transition:border-color .2s,transform .2s ease-out}
+  .tile svg {position:absolute;top:18px;inset-inline-end:16px;color:#a6bac9;width:17px}
+  .visual {background:url(/images/services.webp) 0 0 /200% 200%;width:min(100%,178px);aspect-ratio:1.5;margin:0 auto 10px;mix-blend-mode:screen}
+  [data-id=otp-verification] {--tint:#1bdad5}
+  [data-id=otp-verification] .visual {background-position:100% 0}
+  [data-id=walaa] {--tint:#bc57fd}
+  [data-id=walaa] .visual {background-position:0 100%}
+  [data-id=aqar] {--tint:#0fde8e}
+  [data-id=aqar] .visual {background-position:100% 100%}
+  [data-id=cargo] {--tint:#ff902b}
+  [data-id=cargo] .visual {background:url(/images/cargo.webp) center/cover}
+  h3 {font-size:21px;font-weight:700;margin-bottom:7px}
+  .tile p {font-size:15px;line-height:1.7}
+  .other {grid-template-columns:1fr 1fr;gap:0 5%;margin-top:44px}
+  .other a {font-size:18px;justify-content:space-between;padding-block:24px;border-bottom:1px solid #ffffff25}
+  .other bdi {display:block;font-size:14px;color:var(--aqua);margin-bottom:6px}
+  .inquiry {display:grid;grid-template-columns:2fr minmax(0,3fr);gap:7%}
+  .inquiry p {color:#425368;margin-top:18px}
+  @media(prefers-reduced-motion:no-preference){
+    .copy {animation:arrive .48s ease-out}
+    @keyframes arrive {from{opacity:.35;transform:translateY(12px)}}
+  }
+  @media(hover:hover){
+    .tile:hover {transform:translateY(-4px);border-color:var(--tint)}
+    .other a:hover,.section-head a:hover {color:white;text-decoration:underline;text-underline-offset:6px}
+  }
+  @media(max-width:1100px){
+    .tiles{gap:10px}.tile{padding:22px 14px}.tile h3{font-size:18px}
+    .copy{width:49%}.scene{width:92%;inset-inline-start:29%}
+  }
+  @media(max-width:920px){
+    .tiles {grid-template-columns:repeat(3,minmax(0,1fr))}
+    .inquiry {display:block}.inquiry p{margin-bottom:26px}
+    .action {padding-inline:18px;min-width:0}
+    .hero{min-height:460px;padding-block:40px}
+    h1{font-size:48px}
+  }
+  @media(max-width:740px){
+    .hero {display:block;text-align:center;padding:42px 0 0}
+    .copy {width:100%}
+    .scene {position:relative;inset:auto;width:min(145%,680px);left:50%;transform:translateX(-50%);direction:ltr;margin:-25px 0 -32px}
+    :global([dir=rtl]) .scene {left:auto;right:50%;transform:translateX(50%)}
+    .scene img,:global([dir=ltr]) .scene img {mask-image:none}
+    .eyebrow,.choices {justify-content:center}
+    .eyebrow {font-size:14px}.eyebrow:before {display:none}
+    h1{font-size:clamp(44px,12vw,66px);margin:12px 0 14px}
+    p {margin:auto;font-size:16px;line-height:1.75}
+    .choices {margin-top:21px;gap:10px}
+    .action {min-height:47px;gap:9px;font-size:14px}
+    .tiles {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .catalog {padding-block:28px 48px}
+    .section-head {margin-bottom:18px}
+    .section-head a {font-size:14px;gap:6px;flex:none}
+    h2 {font-size:clamp(21px,5.8vw,30px)}
+    .tile p {font-size:14px}
+    .tile:last-child {grid-column:1/-1}
+    .tile:last-child .visual {float:inline-end;width:44%;margin:0}
+    .other {grid-template-columns:1fr;margin-top:20px}
+    .other a {font-size:16px}
+  }
+</style>

@@ -94,3 +94,32 @@
 @media (max-width: 767px) {
   #whatsapp-inquiry-form :is(input, textarea, select) { font-size: 1rem; }
 }
+
+:root { --night:#030a10; --aqua:#48e4df; }
+.wrap { width:min(88%,1260px); margin-inline:auto }
+.action {
+  display:inline-flex; align-items:center; justify-content:center; gap:14px;
+  padding:0 26px; min-height:52px; border-radius:100px;
+  font-weight:600; color:#031318; background:var(--aqua);
+  transition:background-color .18s, transform .18s;
+}
+.action:hover { background:#83f7ef }
+.action:active { transform:scale(.98) }
+[dir=rtl] .forward { transform:scaleX(-1) }
+html:lang(en) body { font-family:"Plus Jakarta Sans",system-ui,sans-serif }
+#main-content > section:first-child.bg-gradient-to-b {
+  background:radial-gradient(ellipse at bottom,#07363e,transparent 75%),var(--night);
+  color:white;
+}
+#main-content > section:first-child.bg-gradient-to-b h1 { color:white }
+#main-content > section:first-child.bg-gradient-to-b p { color:#c7d5de }
+#main-content > section:first-child.bg-gradient-to-b .bg-brand-50 {
+  background:transparent; color:var(--aqua); font-size:15px;
+}
+footer.bg-slate-900 { background:var(--night) }
+#main-content .bg-brand-500.text-white { background:#08727b }
+@media (max-width: 640px) {
+  .wrap { width:90% }
+  #main-content section.py-16 { padding-block:2.5rem }
+}
+@media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}

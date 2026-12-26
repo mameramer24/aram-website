@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import WhatsAppInquiryForm from './WhatsAppInquiryForm.astro';
+import { COMPANY } from '@/config/company';
+import { UI_TRANSLATIONS, type Locale } from '@/config/i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ar = locale === 'ar';
+const title = ar ? 'منتجاتنا وخدماتنا' : 'Products and services';
+const base = ar ? '/' : '/en/';
+const priority = ['app-publishing','otp-verification','walaa','aqar','cargo'];
+const rank = (id:string) => priority.includes(id) ? priority.indexOf(id) : priority.length;
+const services = [...COMPANY.services].sort((a,b)=>rank(a.id)-rank(b.id));
+---
+<BaseLayout locale={locale} title={title} description={UI_TRANSLATIONS[locale].meta.siteDescription} currentPath={ar?'services':'en/services'}>
+  <div class="catalog">
+    <div class="wrap">
+      <h1>{title}</h1>
+      <nav aria-label={ar?'فهرس الخدمات':'Service directory'}>
+        {services.map(service=>(
+          <a href={'#'+service.id}><bdi>{service.product || service.title[locale]}</bdi></a>
+        ))}
+      </nav>
+      {services.map(service=>(
+        <article id={service.id}>
+          <div>
+            {service.product && <bdi class="product">{service.product}</bdi>}
+            <h2>{service.title[locale]}</h2>
+            <p>{service.targetAudience[locale]}</p>
+          </div>
+          <div>
+            <p>{service.fullDesc[locale]}</p>
+            <ul>{service.keyPoints[locale].map(point=><li>{point}</li>)}</ul>
+            <div class="links">
+              <a class="action" href={base+'contact/?service='+service.id+'#whatsapp-inquiry-form'}>
+                {service.productUrl ? (ar?'استفسر عن الخدمة':'Ask about this service') : service.ctaText[locale]}
+              </a>
+              {service.productUrl && <a href={service.productUrl} class="external" target="_blank" rel="noopener noreferrer">
+                {service.ctaText[locale]} ↗
+              </a>}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+  <section class="py-16 wrap max-w-4xl"><WhatsAppInquiryForm locale={locale}/></section>
+</BaseLayout>
+<style>
+  .catalog {background:radial-gradient(ellipse 80% 400px at 50% 0,#09303c,transparent),var(--night);color:white;padding:72px 0}
+  h1 {font-size:clamp(34px,5vw,68px);font-weight:700;text-align:center}
+  nav,.links {display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  nav {justify-content:center;margin:32px auto 56px;max-width:960px}
+  nav a,.external {padding:11px 18px;font-size:15px;min-height:46px}
+  nav a {border:1px solid #344550;border-radius:24px;color:#d7e4eb}
+  nav a:hover {border-color:var(--aqua)}
+  article {padding:56px 0;display:grid;grid-template-columns:2fr 3fr;gap:8%;border-top:1px solid #253440}
+  article:target {border-color:var(--aqua)}
+  .product,.external {color:var(--aqua);font-weight:600}
+  h2 {font-size:clamp(25px,2.4vw,36px);font-weight:700;margin-bottom:12px;line-height:1.4}
+  p {font-size:18px;line-height:1.85;color:#d3dee7}
+  h2+p,ul {color:#afbfcc;font-size:16px}
+  ul {margin:20px 0 30px;display:grid;gap:8px;list-style:disc;padding-inline-start:20px}
+  li::marker {color:var(--aqua)}
+  .external:hover {text-decoration:underline}
+  @media(max-width:740px){
+    .catalog {padding:38px 0}
+    nav {gap:8px;margin:22px auto 36px}
+    nav a {padding:11px 14px;font-size:14px}
+    article {grid-template-columns:100%;gap:18px;padding:32px 0}
+    p {font-size:16px}.links {gap:6px}
+  }
+</style>
