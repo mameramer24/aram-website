@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '@/config/i18n';
-const api = import.meta.env.PUBLIC_UPLOAD_API || '';
+const api = import.meta.env.PUBLIC_UPLOAD_API || 'https://aram-publishing.mameramer24.workers.dev';
 interface Props { locale: Locale }
 const t = (ar:string,en:string) => Astro.props.locale==='ar' ? ar : en;
 const yesNo = [t('نعم','Yes'),t('لا','No'),t('أحتاج إلى مراجعة','Needs review')];
