@@ -39,6 +39,7 @@ jobs:
 
       - name: Build site
         env:
+          PUBLIC_UPLOAD_API: ${{ vars.PUBLIC_UPLOAD_API || 'https://aram-publishing.mameramer24.workers.dev' }}
           ASTRO_TELEMETRY_DISABLED: 1
         run: npm run build
 

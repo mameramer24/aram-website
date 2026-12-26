@@ -1,0 +1,154 @@
+---
+import type { Locale } from '@/config/i18n';
+const api = import.meta.env.PUBLIC_UPLOAD_API || '';
+interface Props { locale: Locale }
+const t = (ar:string,en:string) => Astro.props.locale==='ar' ? ar : en;
+const yesNo = [t('نعم','Yes'),t('لا','No'),t('أحتاج إلى مراجعة','Needs review')];
+const quote = [
+  ['name',t('اسم التطبيق أو اللعبة','App or game name')],
+  ['type',t('النوع','App type'),[t('تطبيق','App'),t('لعبة','Game')]],
+  ['store',t('منصات النشر','Publishing platforms'),['Google Play','Apple App Store',t('المتجران معاً','Both stores')]],
+  ['release',t('الخدمة المطلوبة','Release request'),[t('نشر أول مرة','First release'),t('تحديث','Update'),t('إعادة تقديم بعد الرفض','Resubmission after rejection'),t('نقل فقط','Transfer only')]],
+  ['account',t('حساب النشر','Publishing account'),[t('حسابي الشخصي','My personal account'),t('حساب مؤسستي','My organization’s account'),t('أطلب تقييم النشر بحساب آرام','Check eligibility for ARAM’s account'),t('ليس لدي حساب بعد','No account yet')]],
+  ['pricing',t('كيف يحقق المشروع إيرادات؟','How is it monetized?'),[t('مجاني بلا إيرادات','Free without revenue'),t('إعلانات','Ads'),t('تنزيل مدفوع','Paid download'),t('مشتريات أو اشتراكات','Purchases or subscriptions'),t('أكثر من طريقة أو غير ذلك','Mixed or other')]],
+  ['build',t('حالة ملف التطبيق أو اللعبة','App file status'),[t('جاهز للتقديم','Ready for submission'),t('يحتاج إلى تجهيز','Needs preparation'),t('مرفوع في حساب المتجر','Already in the store console')]],
+] as const;
+const listing = [
+  ['owner',t('المالك أو الجهة المفوّضة','Owner or authorized representative')],
+  ['email',t('البريد الإلكتروني للدعم','Support email'),'email'],
+  ['category',t('الفئة','Category')],
+  ['markets',t('الدول واللغات','Countries and languages')],
+  ['privacy',t('رابط سياسة الخصوصية','Privacy policy URL'),'url'],
+  ['website',t('رابط الموقع الإلكتروني','Website URL'),'url'],
+  ['short',t('وصف مختصر','Short description'),'textarea'],
+  ['full',t('الوصف الكامل','Full description'),'textarea'],
+  ['ads',t('هل يحتوي على إعلانات؟','Does it contain ads?'),'select'],
+  ['adId',t('هل يستخدم معرّف الإعلانات مباشرة أو عبر مكتبة خارجية؟','Does the app or an SDK use an advertising ID?'),'select'],
+  ['audience',t('الجمهور المستهدف والأعمار ونوع المحتوى','Target audience, ages and content'),'textarea'],
+  ['ratings',t('تصنيفات المحتوى وأسبابها مثل العنف أو الدردشة','Content ratings and factors such as violence or chat'),'textarea'],
+  ['data',t('البيانات التي تجمعها أو تشاركها والأذونات والتتبّع','Data collection, sharing, permissions and tracking'),'textarea'],
+  ['login',t('خطوات دخول المراجع وحذف الحساب دون بيانات سرية','Review access and account deletion steps without credentials'),'textarea'],
+  ['identifier',t('معرّف الحزمة ورقم الإصدار','Package name or bundle ID and version')],
+] as const;
+---
+<section id="requirements" aria-labelledby="brief-title">
+  <div class="wrap layout">
+    <aside>
+      <h2 id="brief-title">{t('متطلبات النشر','Publishing requirements')}</h2>
+      <p>{t('ابدأ بالمعلومات الأساسية لطلب عرض سعر. أو أكمل بيانات المتجر وارفع ملفاتك للمراجعة.','Start with the basics for a quote. Or complete the listing and upload your builds for review.')}</p>
+      <h3>{t('قبل دفع الأتعاب','Before paying')}</h3>
+      <p>{t('جهّز إثبات الملكية أو تفويض النشر وتراخيص الصور والموسيقى والعلامات التجارية. حدّد بالعقد أتعاب آرام ورسوم المتاجر كلّاً على حدة، ومستلم الإيرادات وعدد محاولات التقديم والتحديثات وشروط الاسترداد والنقل.','Prepare proof of ownership or publishing authorization and licenses for images, music and trademarks. Agree in writing on ARAM’s fee, separate store fees, revenue recipient, submission attempts, updates, refunds and transfer terms.')}</p>
+      <h3>{t('هل يمكن نقل الملكية؟','Can ownership transfer?')}</h3>
+      <p><a href="https://developer.apple.com/help/app-store-connect/transfer-an-app/app-transfer-criteria/">Apple</a> {t('تشترط إصداراً منشوراً واحداً على الأقل. ويتطلب','requires at least one released version.')} <a href="https://support.google.com/googleplay/android-developer/answer/6230247">Google Play</a> {t('حسابين نشطين، وملف دفعات نشط للمستلم عند وجود مبيعات أو مشتريات داخل التطبيق. النقل مشروط بأهلية الحسابين والتطبيق ولا ينقل حقوق الكود تلقائياً.','requires two active accounts and an active recipient payments profile for paid apps or in-app purchases. Eligibility depends on both accounts and the app. Code rights are a separate agreement.')}</p>
+      <h3>{t('عند تجهيز النسخة','Preparing the build')}</h3>
+      <p>{t('جهّز الأيقونة ولقطات شاشة حقيقية وتعليمات المراجعة وحساباً تجريبياً إذا تطلّب التطبيق الدخول. راجع أمان البيانات والتصنيف العمري والإعلانات، ومتطلبات الأطفال والتشفير عند انطباقها. قد يلزم اختبار مغلق لحسابات Google الشخصية الجديدة.','Prepare an icon, real screenshots, reviewer instructions and a demo account if login is required. Check data safety, age ratings, ads, children’s policies and encryption where applicable. New personal Google accounts may require closed testing.')}</p>
+      <nav aria-label={t('أدلة المتاجر','Store guides')}>
+        <a href="https://developer.apple.com/app-store/review/guidelines/">{t('إرشادات آبل','Apple review guidelines')}</a>
+        <a href="https://support.google.com/googleplay/android-developer/answer/9859455">{t('مراجعة جوجل بلاي','Google Play review')}</a>
+      </nav>
+    </aside>
+    <form id="publishing" method="post" novalidate data-api={api} autocomplete="off">
+      <noscript>{t('فعّل جافاسكربت لتجهيز الطلب أو استخدم رابط الاستفسار أعلاه.','Enable JavaScript or use the inquiry link above.')}</noscript>
+      <fieldset disabled>
+        <legend>{t('طلب عرض سعر','Request a quote')}</legend>
+        <p>{t('أدخل البيانات الأساسية ثم اختر الصلاحيات إن احتجتها. يفتح واتساب بهذه الإجابات فقط لتراجعها قبل الإرسال.','Fill in the basics, then choose any access you need. Only these answers open in WhatsApp for review before sending.')}</p>
+        <div class="grid-fields">
+          {quote.map(([name,label,options])=><label>
+            <span>{label}</span>
+            {options ? <select name={name} required><option value="">{t('اختر','Select')}</option>{options.map((o,i)=><option value={String(i+1)}>{o}</option>)}</select>
+              : <input name={name} dir="auto" maxlength="50" pattern={'.*\\S.*'} required/>}
+          </label>)}
+        </div>
+        <fieldset class="permissions">
+          <legend>{t('ماذا تحتاج بعد النشر؟','What do you need after publishing?')}</legend>
+          <p>{t('اختياري، يمكنك تحديد أكثر من خيار.','Optional. Select all that apply.')}</p>
+          {[
+            ['access',t('متابعة الإحصائيات','View analytics')],
+            ['updates',t('رفع التحديثات','Upload updates')],
+            ['transfer',t('نقل ملكية التطبيق أو اللعبة بالكامل إلى حسابي الشخصي','Transfer full ownership of the app or game to my personal developer account')]
+          ].map(([name,label])=><label><input type="checkbox" name={name}/><span>{label}</span></label>)}
+        </fieldset>
+        <p class="access">{t('نراجع طلب الوصول حسب صلاحيات كل متجر. لا نشارك كلمة مرور حساب الشركة، ونقل الملكية إجراء مستقل.','Access depends on store permissions. Company passwords are never shared. Ownership transfer is a separate process.')}</p>
+        <button class="action" type="submit">{t('راجع الطلب في واتساب','Review in WhatsApp')} ↗</button>
+      </fieldset>
+      <details open>
+        <summary>{t('بيانات المتجر والملفات','Store listing and files')}</summary>
+        <p>{t('اختيارية لعرض السعر. تُرسل إلى آرام فقط عند تأكيد الرفع. لا تكتب كلمات مرور أو رموز تحقق أو مفاتيح توقيع.','Optional for a quote. Shared with ARAM only when you confirm upload. Never enter passwords, verification codes or signing keys.')}</p>
+        <div class="grid-fields">
+          {listing.map(([name,label,type])=><label class:list={{wide:name==='full'}}>
+            <span>{label}</span>
+            {type==='select' ? <select name={name}><option value="">{t('اختر','Select')}</option>{yesNo.map(o=><option>{o}</option>)}</select>
+            : type==='textarea' ? <textarea name={name} dir="auto" rows={name==='full'?5:3} />
+            : <input type={type||'text'} name={name} dir={type?'ltr':'auto'} placeholder={type==='url'?'https://':''}/>}
+          </label>)}
+        </div>
+        <p>{t('لرفع الملفات، أدخل اسم المالك وبريد الدعم. يمكنك استكمال بقية التفاصيل مع الفريق.','Enter the owner and support email to upload. Other listing details can be completed later.')}</p>
+      </details>
+      <div class="buttons">
+        <button type="button" class="action" id="open-upload">{t('رفع ملفات النشر','Upload builds')} ↑</button>
+        <button type="button" id="save-brief">{t('تنزيل التفاصيل','Download brief')}</button>
+        <button type="reset">{t('تجاهل التغييرات','Discard changes')}</button>
+      </div>
+      <dialog aria-labelledby="upload-title">
+        <h2 id="upload-title">{t('ملفات النشر','Upload builds')}</h2>
+        <p>{t('اختر ملفاً لكل متجر حددته. الحد الأقصى ٢ غيغابايت لكل ملف. لا ترفق مفاتيح التوقيع.','Choose one file per selected store, up to 2 GiB each. Never include signing keys.')}</p>
+        {['aab','ipa'].map(ext=><label class="picker">
+          <bdi>{ext==='aab'?'Google Play · Android AAB':'Apple App Store · iOS IPA'}</bdi>
+          <input type="file" name={ext} accept={'.'+ext} required/>
+        </label>)}
+        <label class="consent"><input type="checkbox" name="consent" required/>
+          <span>{t('أملك حق تسليم الملفات وأوافق على تخزينها مع بيانات الطلب في مساحة آرام الخاصة على Cloudflare R2 للمراجعة.','I am authorized to submit these files and agree to private storage of the files and form on Cloudflare R2 for ARAM’s review.')} <a href={t('/privacy/','/en/privacy/')} target="_blank" rel="noopener">{t('الخصوصية','Privacy')}</a></span>
+        </label>
+        <progress max="100" value="0" hidden aria-labelledby="upload-title"></progress>
+        <p role="status"></p>
+        <div class="buttons">
+          <button type="button" class="action" id="upload">{t('تأكيد الرفع','Confirm upload')}</button>
+          <a hidden id="follow-up" class="action" target="_blank" rel="noopener noreferrer">{t('تواصل على واتساب','Contact via WhatsApp')} ↗</a>
+          <button type="button" id="close-upload">{t('إغلاق','Close')}</button>
+        </div>
+      </dialog>
+      <p role="status"></p>
+    </form>
+  </div>
+</section>
+<script>
+  import '../scripts/publishing';
+</script>
+<style>
+  .wrap {width:min(90%,1200px);margin-inline:auto}
+  .action {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-weight:600;background:#08666b;color:white;border-radius:12px;padding:10px 20px}
+  .action:hover {background:#064c51}
+  section {scroll-margin-top:84px}
+  section {background:#edf4f4;color:#102932;padding:clamp(36px,6vw,94px) 0;line-height:1.65}
+  .layout {display:grid;grid-template-columns:1fr 2fr;align-items:start;gap:5%}
+  h2,legend {font-size:clamp(24px,2.5vw,34px);line-height:1.35;font-weight:700}
+  h3,summary {font-size:20px;font-weight:700;margin-top:24px}
+  p,nav {margin-top:12px;color:#405860}
+  nav,.buttons {display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+  a:not(.action),button:not(.action) {color:#00656a;text-decoration:underline;text-underline-offset:4px}
+  form,dialog {background:white;border-radius:20px;padding:clamp(18px,3vw,40px);color:inherit}
+  form,fieldset,label,input,select,textarea {min-width:0}
+  .access {margin-bottom:20px}
+  .grid-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-block:22px;align-items:end}
+  label {display:grid;gap:6px;font-weight:600}
+  .permissions legend {font-size:20px}
+  .permissions label {display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #94aaaf;border-radius:10px;margin-top:10px;cursor:pointer}
+  .permissions label:has(:checked) {background:#e3f9f7;border-color:#08737a}
+  .permissions input {accent-color:#08737a}
+  .wide {grid-column:1/-1}
+  input,select,textarea {font:inherit;font-weight:400;font-size:16px;background:#f8fafa;border:1px solid #94aaaf;padding:10px;border-radius:9px;width:100%}
+  select {text-overflow:ellipsis}
+  button,summary {cursor:pointer;min-height:44px}
+  details {margin:26px 0;border-block:1px solid #c9dadb;padding-bottom:20px}
+  dialog {margin:auto;width:min(92%,560px);max-height:90dvh;overscroll-behavior:contain}
+  dialog::backdrop {background:#03121bc9}
+  .picker,.consent,dialog .buttons,progress {margin-top:20px}
+  .consent {display:flex;align-items:start;gap:12px;font-size:15px}
+  input[type=checkbox] {flex:none;width:22px;height:22px}
+  progress {width:100%;accent-color:#00656a}
+  [hidden] {display:none!important}
+  [role=status] {font-weight:600;overflow-wrap:anywhere}
+  button:disabled {opacity:.6;cursor:wait}
+  @media(max-width:960px){.layout{display:flex;flex-direction:column;gap:30px}form{width:100%}}
+  @media(max-width:620px){.grid-fields{grid-template-columns:100%}.action{width:100%;padding-inline:10px}.buttons{justify-content:space-between}}
+</style>

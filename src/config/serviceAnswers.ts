@@ -15,8 +15,8 @@ export const answers: Record<string, Record<Locale, Answer>> = {
     en: ['How can I add WhatsApp or SMS verification to my app?', 'Connect to the ARAM OTP API to send one-time codes and track delivery and verification. Tell us your preferred channels and expected volume. Keep API keys and user codes private.'],
   },
   'app-publishing': {
-    ar: ['هل تنشر آرام تطبيقي على متجر آبل وجوجل بلاي بحساب الشركة؟', 'نعم، تقدّم آرام التطبيقات المؤهلة من حساباتها على App Store وGoogle Play. اذكر نوع التطبيق ومنصته وحالة النسخة الحالية لنراجع المتطلبات. يعود قرار القبول لكل متجر.'],
-    en: ['Can ARAM publish my app through its company accounts?', 'Yes. ARAM submits eligible apps to the App Store and Google Play through its accounts. Tell us the app category, platform and build status. Each store decides whether to approve the submission.'],
+    ar: ['بأي حساب ننشر التطبيق أو اللعبة؟', 'الأفضل أن تنشر من حسابك وتدعو فريق آرام بالصلاحيات اللازمة فقط. على Apple، إذا تعاقدت معنا مؤسستك لتطوير تطبيقها، فهي التي تقدّمه من حسابها ونساعدها في التجهيز. ندرس النشر بحساب شركة آرام فقط حين تسمح حقوق التوزيع وسياسة المتجر بذلك.'],
+    en: ['Which account should publish my app or game?', 'Use your own account and invite ARAM with only the permissions needed. On Apple, organizations that hire us to develop an app submit it from their own account with our assistance. We consider ARAM’s company account only when distribution rights and store rules allow it.'],
   },
   walaa: {
     ar: ['كيف أقدّم بطاقة ولاء رقمية لعملاء متجري؟', 'تدير بطاقات العملاء من منصة ولاء Walaa، ويفتح العميل بطاقته ويتابع مكافآته في التطبيق. اشرح لنا طريقة احتساب المكافآت في متجرك لنناقش الإعداد المناسب.'],

@@ -1,4 +1,5 @@
 ---
+import PublishingBrief from './PublishingBrief.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { COMPANY, type ServiceDefinition } from '@/config/company';
 import type { Locale } from '@/config/i18n';
@@ -42,10 +43,12 @@ const schema = {
       <h2>{ar?'ما الذي تشمله الخدمة؟':'What does the service include?'}</h2>
       <ul>{service.keyPoints[locale].map(point=><li>{point}</li>)}</ul>
       <div class="contact-links">
+        {service.id==='app-publishing' && <a href="#requirements">{ar?'متطلبات النشر ورفع الملفات':'Requirements and file upload'}</a>}
         <a href={base+'contact/?service='+service.id+'#whatsapp-inquiry-form'}>{ar?'استفسر عن الخدمة':'Ask about this service'}</a>
         {service.productUrl && <a href={service.productUrl}>{service.ctaText[locale]} ↗</a>}
       </div>
     </div>
+    {service.id==='app-publishing' && <PublishingBrief locale={locale}/>}
   </article>
 </BaseLayout>
 <style>

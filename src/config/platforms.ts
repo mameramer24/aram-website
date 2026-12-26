@@ -3,16 +3,16 @@ import type { ServiceDefinition } from './company';
 export const platforms: ServiceDefinition[] = [
   {
     id: 'app-publishing',
-    title: { ar: 'نشر التطبيقات', en: 'App publishing' },
-    shortDesc: { ar: 'ننشر تطبيقك على App Store وGoogle Play عبر حسابات شركة آرام.', en: 'Publish your app on the App Store and Google Play through ARAM’s company accounts.' },
+    title: { ar: 'نشر التطبيقات والألعاب', en: 'App and game publishing' },
+    shortDesc: { ar: 'جهّز تطبيقك أو لعبتك للنشر على Google Play وApp Store واطلب عرض سعر من آرام.', en: 'Prepare your app or game for Google Play and the App Store and request a quote from ARAM.' },
     fullDesc: {
-      ar: 'نراجع معك ملفات التطبيق وبيانات المتجر، ثم نقدّم التطبيقات المؤهلة للمراجعة عبر حسابات شركة آرام على App Store وGoogle Play. يخضع القبول لقرار كل متجر.',
-      en: 'We review your build and listing with you, then submit eligible apps through ARAM’s company accounts on the App Store and Google Play. Each store makes its own approval decision.',
+      ar: 'نراجع نسخة التطبيق أو اللعبة، ونجهّز صفحة المتجر وإفصاحات الخصوصية، ونتابع ملاحظات Google Play وApp Store معك. نحدّد حساب النشر المناسب قبل الاتفاق، والقبول بقرار المتجر.',
+      en: 'We review your app or game, prepare the listing and privacy disclosures, and help you respond to Google Play and App Store feedback. We check which account can publish before quoting. Each store decides approval.',
     },
-    targetAudience: { ar: 'أصحاب التطبيقات وفرق التطوير.', en: 'App owners and development teams.' },
-    keyPoints: { ar: ['تجهيز صفحة التطبيق', 'تقديم النسخة للمراجعة', 'متابعة ملاحظات المتجر'], en: ['Listing preparation', 'Build submission', 'Review follow-up'] },
-    ctaText: { ar: 'ناقش نشر تطبيقك', en: 'Discuss your app' },
-    inquiryText: { ar: 'نشر تطبيق عبر حساب آرام', en: 'Publishing with ARAM' },
+    targetAudience: { ar: 'أصحاب التطبيقات واستوديوهات الألعاب وفرق التطوير.', en: 'App owners, game studios and development teams.' },
+    keyPoints: { ar: ['إصدار أول أو تحديث لنسخة منشورة', 'مراجعة أهلية النشر بحساب آرام أو حساب المالك', 'دراسة طلب نقل التطبيق إلى حساب مطوّر شخصي'], en: ['First release or update', 'Eligibility check for ARAM’s company account or the owner’s account', 'Assessment of transfers to a personal developer account'] },
+    ctaText: { ar: 'استفسر عن النشر', en: 'Ask about publishing' },
+    inquiryText: { ar: 'نشر تطبيق أو لعبة', en: 'App or game publishing' },
   },
   {
     id: 'walaa', product: 'Walaa',

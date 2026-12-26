@@ -105,6 +105,7 @@ const t = UI_TRANSLATIONS[locale];
                   </a>
                 )}
 
+                {service.id==='app-publishing' && <a class="block py-3 text-center font-bold rounded-xl bg-brand-700 text-white" href="/services/app-publishing/#requirements">متطلبات النشر ورفع الملفات</a>}
                 <a class="block py-3 text-center font-semibold text-brand-700 underline underline-offset-4" href={`/services/${service.id}/`}>تفاصيل الخدمة والأسئلة الشائعة</a>
                 <a
                   href={`/contact/?service=${service.id}`}
