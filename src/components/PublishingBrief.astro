@@ -9,7 +9,7 @@ const quote = [
   ['type',t('النوع','App type'),[t('تطبيق','App'),t('لعبة','Game')]],
   ['store',t('منصات النشر','Publishing platforms'),['Google Play','Apple App Store',t('المتجران معاً','Both stores')]],
   ['release',t('الخدمة المطلوبة','Release request'),[t('نشر أول مرة','First release'),t('تحديث','Update'),t('إعادة تقديم بعد الرفض','Resubmission after rejection'),t('نقل فقط','Transfer only')]],
-  ['account',t('حساب النشر','Publishing account'),[t('ما عندي حساب، أريد النشر بحساب آرام','No account — publish through ARAM'),t('أريد النشر بحساب آرام','Publish through ARAM'),t('حسابي الشخصي','My personal account'),t('حساب مؤسستي','My organization’s account')]],
+  ['account',t('حساب النشر (اختياري)','Publishing account (optional)'),[t('حساب آرام','ARAM’s account'),t('حساب شخصي','Personal account'),t('حساب مؤسسة','Organization account')]],
   ['pricing',t('كيف يحقق المشروع إيرادات؟','How is it monetized?'),[t('مجاني بلا إيرادات','Free without revenue'),t('إعلانات','Ads'),t('تنزيل مدفوع','Paid download'),t('مشتريات أو اشتراكات','Purchases or subscriptions'),t('أكثر من طريقة أو غير ذلك','Mixed or other')]],
   ['build',t('حالة ملف التطبيق أو اللعبة','App file status'),[t('جاهز للتقديم','Ready for submission'),t('يحتاج إلى تجهيز','Needs preparation'),t('مرفوع في حساب المتجر','Already in the store console')]],
 ] as const;
@@ -58,7 +58,7 @@ const listing = [
         <div class="grid-fields">
           {quote.map(([name,label,options])=><label>
             <span>{label}</span>
-            {options ? <select name={name} required><option value="">{t('اختر','Select')}</option>{options.map((o,i)=><option value={String(i+1)}>{o}</option>)}</select>
+            {options ? <select name={name} required={name!=='account'}><option value="">{t('اختر','Select')}</option>{options.map((o,i)=><option value={String(i+1)}>{o}</option>)}</select>
               : <input name={name} dir="auto" maxlength="50" pattern={'.*\\S.*'} required/>}
           </label>)}
         </div>

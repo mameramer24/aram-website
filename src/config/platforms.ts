@@ -4,15 +4,15 @@ export const platforms: ServiceDefinition[] = [
   {
     id: 'app-publishing',
     title: { ar: 'نشر التطبيقات والألعاب', en: 'App and game publishing' },
-    shortDesc: { ar: 'ما عندك حساب مطوّر؟ اطلب عرض سعر لنشر تطبيقك أو لعبتك عبر حسابات شركة آرام على Google Play وApp Store.', en: 'No developer account? Get a quote to publish your app or game through ARAM’s company accounts on Google Play and the App Store.' },
+    shortDesc: { ar: 'خدمة نشر التطبيقات والألعاب على Google Play وApp Store، من تجهيز صفحة المتجر إلى متابعة المراجعة.', en: 'App and game publishing on Google Play and the App Store, from listing preparation to review follow-up.' },
     fullDesc: {
-      ar: 'ما عندك حساب مطوّر على Apple أو Google؟ ننشر لك عبر حسابات شركة آرام على Google Play وApp Store مقابل أجر نتفق عليه قبل البدء. نجهّز صفحة المتجر ونرفع النسخة ونتابع المراجعة معك. النشر بحساب آرام متاح للمشاريع المؤهلة حسب سياسة كل متجر.',
-      en: 'Ready to launch without a developer account? We publish eligible apps and games through ARAM’s company accounts on Google Play and the App Store for a fee agreed upfront. We prepare your listing, upload your build and follow up on the review. Each store’s rules determine eligibility.',
+      ar: 'نتولّى تجهيز صفحة تطبيقك أو لعبتك ورفع النسخة ومتابعة المراجعة على Google Play وApp Store مقابل أجر نتفق عليه مسبقاً. ويمكن النشر عبر حسابات آرام للمشاريع المؤهلة حسب سياسة المتجر.',
+      en: 'We prepare your listing, upload your app or game and follow up on the Google Play or App Store review for an agreed fee. Eligible projects can be published through ARAM’s accounts under each store’s rules.',
     },
-    targetAudience: { ar: 'ما عندك حساب مطوّر؟', en: 'No developer account?' },
+    targetAudience: { ar: 'مطوّرو التطبيقات والألعاب.', en: 'App and game developers.' },
     keyPoints: { ar: ['تجهيز صفحة المتجر', 'رفع النسخة ومتابعة المراجعة', 'عرض سعر قبل البدء'], en: ['Store listing preparation', 'Build upload and review follow-up', 'Upfront quote'] },
     ctaText: { ar: 'اطلب عرض سعر للنشر', en: 'Get a publishing quote' },
-    inquiryText: { ar: 'أريد عرض سعر لنشر تطبيقي أو لعبتي بحساب شركة آرام', en: 'I’d like a quote to publish through ARAM’s company account' },
+    inquiryText: { ar: 'استفسار عن تكلفة نشر تطبيق أو لعبة', en: 'App or game publishing quote' },
   },
   {
     id: 'walaa', product: 'Walaa',
