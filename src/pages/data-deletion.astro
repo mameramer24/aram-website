@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { COMPANY } from '@/config/company';
+---
+<BaseLayout locale="ar" currentPath="data-deletion" title="طلب حذف البيانات" description="كيف تطلب حذف بياناتك أو ملفات طلب نشر تطبيق أرسلتها إلى آرام، وما المعلومات التي تساعدنا في العثور على طلبك.">
+  <article class="max-w-3xl mx-auto px-5 py-16 space-y-6 text-slate-700 leading-8">
+    <h1 class="text-3xl font-extrabold text-slate-900">طلب حذف البيانات</h1>
+    <p>لطلب حذف بياناتك من إحدى خدمات آرام، راسلنا من البريد المرتبط بطلبك أو حسابك، واكتب «طلب حذف البيانات» في عنوان الرسالة.</p>
+    <a class="inline-block font-bold text-brand-700 underline underline-offset-4" dir="ltr" href={'mailto:' + COMPANY.contact.email}>{COMPANY.contact.email}</a>
+    <h2 class="text-xl font-bold text-slate-900">ماذا تكتب في الرسالة؟</h2>
+    <ul class="list-disc ps-6 space-y-2">
+      <li>اذكر اسم الخدمة أو التطبيق وحدّد البيانات التي تريد حذفها.</li>
+      <li>إذا رفعت ملفات لنشر تطبيق، اذكر اسم التطبيق ورقم الطلب إن كان متاحاً. لا تُرفق الملفات مرة أخرى.</li>
+    </ul>
+    <p>لا ترسل كلمة المرور أو رموز التحقق أو بيانات الدفع.</p>
+    <a class="inline-block text-brand-700 underline underline-offset-4" href="/privacy/">سياسة خصوصية آرام</a>
+  </article>
+</BaseLayout>

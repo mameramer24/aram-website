@@ -6,7 +6,7 @@ const read = path => readFileSync('dist/' + path, 'utf8');
 const site = 'https://aram.lat/';
 const pages = [...read('sitemap-0.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const ids = ['booking-systems','whatsapp-integration','ai-marketing','custom-ai-systems','app-publishing','walaa','aqar','cargo','otp-verification','meta-account-security'];
-const routes = ['', 'about/','contact/','privacy/','terms/','services/', ...ids.map(id=>'services/'+id+'/')];
+const routes = ['', 'about/','contact/','data-deletion/','privacy/','terms/','services/', ...ids.map(id=>'services/'+id+'/')];
 
 test('sitemap lists only public pages with working translations', () => {
   assert.ok(read('robots.txt').includes('Sitemap: '+site+'sitemap-index.xml'));
@@ -42,4 +42,16 @@ test('sitemap lists only public pages with working translations', () => {
     }
   }
   assert.equal(titles.size,pages.length);
+});
+
+test('public pages are crawlable from the homepage in their language', () => {
+  for (const url of pages) {
+    const path = url.slice(site.length);
+    const lang = path.startsWith('en/') ? 'en/' : '';
+    const html = read(path+'index.html');
+    assert.doesNotMatch(html, /<meta[^>]*content="[^"]*noindex/i);
+    assert.match(html, /<h1[ >]/);
+    if (path !== lang) assert.ok(read(lang+'index.html').includes('href="/'+path+'"'), url);
+    if (path.endsWith('data-deletion/')) assert.ok(html.includes('mailto:contact@aram.lat'));
+  }
 });

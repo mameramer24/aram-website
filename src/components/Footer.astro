@@ -126,7 +126,7 @@ const currentYear = new Date().getFullYear();
           </li>
           {COMPANY.services.filter(service => service.product && !service.productUrl).map(service => (
             <li>
-              <a href={servicesHref + '#' + service.id} class="inline-flex min-h-11 items-center text-slate-200 hover:text-brand-300">
+              <a href={servicesHref + service.id + '/'} class="inline-flex min-h-11 items-center text-slate-200 hover:text-brand-300">
                 <bdi>{service.product}</bdi> · {service.title[locale]}
               </a>
             </li>
@@ -187,9 +187,13 @@ const currentYear = new Date().getFullYear();
         </p>
       </div>
 
-      <div class="flex items-center gap-4 text-xs shrink-0">
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
         <a href={privacyHref} class="hover:text-slate-300 transition-colors">
           {t.nav.privacy}
+        </a>
+        <span class="text-slate-700">|</span>
+        <a href={locale === 'ar' ? '/data-deletion/' : '/en/data-deletion/'} class="hover:text-slate-300 transition-colors">
+          {locale === 'ar' ? 'طلب حذف البيانات' : 'Request data deletion'}
         </a>
         <span class="text-slate-700">|</span>
         <a href={termsHref} class="hover:text-slate-300 transition-colors">

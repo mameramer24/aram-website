@@ -28,7 +28,7 @@ export default defineConfig({
         },
       },
       // Include only public routes, irrespective of the configured admin slug.
-      filter: (page) => /^\/(?:en\/)?(?:(?:about|contact|privacy|terms|services(?:\/[a-z0-9-]+)?)\/)?$/.test(new URL(page).pathname),
+      filter: (page) => /^\/(?:en\/)?(?:(?:about|contact|data-deletion|privacy|terms|services(?:\/[a-z0-9-]+)?)\/)?$/.test(new URL(page).pathname),
     }),
   ],
 });

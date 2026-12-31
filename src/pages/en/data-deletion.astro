@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { COMPANY } from '@/config/company';
+---
+<BaseLayout locale="en" currentPath="en/data-deletion" title="Request data deletion" description="How to request deletion of data or app publishing files submitted to ARAM and what to include so we can locate your request.">
+  <article class="max-w-3xl mx-auto px-5 py-16 space-y-6 text-slate-700 leading-8">
+    <h1 class="text-3xl font-extrabold text-slate-900">Request data deletion</h1>
+    <p>To request deletion of your data from an ARAM service, email us from the address associated with your request or account. Use “Data deletion request” as the subject.</p>
+    <a class="inline-block font-bold text-brand-700 underline underline-offset-4" href={'mailto:' + COMPANY.contact.email}>{COMPANY.contact.email}</a>
+    <h2 class="text-xl font-bold text-slate-900">What to include</h2>
+    <ul class="list-disc ps-6 space-y-2">
+      <li>Name the service or app and specify which data you want deleted.</li>
+      <li>For app publishing uploads, include the app name and your reference number if available. You do not need to attach the files again.</li>
+    </ul>
+    <p>Keep passwords, verification codes and payment details out of your message.</p>
+    <a class="inline-block text-brand-700 underline underline-offset-4" href="/en/privacy/">ARAM privacy policy</a>
+  </article>
+</BaseLayout>

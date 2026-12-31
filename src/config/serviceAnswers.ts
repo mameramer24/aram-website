@@ -19,8 +19,8 @@ export const answers: Record<string, Record<Locale, Answer>> = {
     en: ['Can I bring my Pages and ad accounts into one business portfolio?', 'We check ownership first. If an asset belongs to another portfolio, we help request access from its owner or set up sharing where Meta permits. Never send passwords or verification codes.'],
   },
   walaa: {
-    ar: ['كيف أقدّم بطاقة ولاء رقمية لعملاء متجري؟', 'تدير بطاقات العملاء من منصة ولاء Walaa، ويفتح العميل بطاقته ويتابع مكافآته في التطبيق. اشرح لنا طريقة احتساب المكافآت في متجرك لنناقش الإعداد المناسب.'],
-    en: ['How can I offer digital loyalty cards in my shop?', 'Manage cards in the Walaa platform while customers view their cards and rewards in the app. Describe how your shop awards rewards so we can discuss the setup.'],
+    ar: ['كيف أقدّم بطاقة ولاء رقمية لعملاء متجري؟', 'تدير بطاقات العملاء من منصة ولاء Walaa، ويفتح العميل بطاقته ويتابع مكافآته في التطبيق. قبل إطلاق البرنامج، حدّد متى يكسب العميل المكافأة وكيف يستخدمها. مثلاً، إذا كان مقهاك يقدّم مشروباً بعد خمس زيارات، هل تُحتسب زيارتان في اليوم نفسه؟ وهل يشمل العرض كل المشروبات؟ أرسل لنا هذه التفاصيل لنراجع معك الإعداد المناسب.'],
+    en: ['How can I offer digital loyalty cards in my shop?', 'Manage cards in the Walaa platform while customers view their cards and rewards in the app. Decide when customers earn a reward and how they redeem it. For example, if your café offers a drink after five visits, do two visits on the same day count? Is every drink eligible? Share those rules so we can review the setup with you.'],
   },
   aqar: {
     ar: ['أين أقدر أعرض عقاري للبيع أو أبحث عن بيت للشراء؟', 'في تطبيق عقار من آرام، يضيف البائع تفاصيل العقار ويطّلع المشتري على العروض ويتواصل مع البائع. عند الاستفسار عن التطبيق، اذكر هل تريد البيع أم الشراء وفي أي منطقة.'],
